@@ -1,13 +1,15 @@
 /* Service worker, makes the app installable and usable offline in a wadi
    with no signal. Bump CACHE when you change content, or users keep the old
    version until the cache expires. */
-const CACHE = "oman-v218";
+const CACHE = "oman-v220";
 
 const CORE = [
   "./",
   "./index.html",
   "./css/app.css",
   "./js/app.js",
+  "./js/look.js",
+  "./js/icons.js",
   "./js/planner.js",
   "./js/unlock.js",
   "./js/analytics.js",

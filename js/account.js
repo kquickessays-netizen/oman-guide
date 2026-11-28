@@ -450,56 +450,56 @@ window.Account = (() => {
   const CSS = `
   .acct-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
     padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
-    font-weight:650;font-size:14px;color:var(--ink);cursor:pointer;
+    font-weight:650;font-size:var(--fs-small);color:var(--ink);cursor:pointer;
     transition:transform .13s ease,box-shadow .13s ease}
-  .acct-google:hover{box-shadow:0 4px 14px rgba(27,35,32,.1)}
+  .acct-google:hover{box-shadow:var(--shadow)}
   .acct-google:active{transform:scale(.97)}
   .acct-gsi{display:flex;justify-content:center;min-height:44px}
   .acct-gsi[hidden],.acct-google[hidden]{display:none}
-  .acct-div{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px}
+  .acct-div{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:var(--fs-label)}
   .acct-div::before,.acct-div::after{content:"";flex:1;height:1px;background:var(--line)}
   .acct-btn{width:100%;padding:12px;border:none;border-radius:12px;background:var(--water);
-    color:#fff;font-weight:650;font-size:14px;cursor:pointer;transition:transform .13s ease}
+    color:#fff;font-weight:650;font-size:var(--fs-small);cursor:pointer;transition:transform .13s ease}
   .acct-btn:active{transform:scale(.97)}
   .acct-btn[disabled]{opacity:.6}
   .acct-btn.ghost{background:var(--water-soft);color:var(--water-dark)}
-  .acct-links{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px}
+  .acct-links{display:flex;justify-content:space-between;margin-top:12px;font-size:var(--fs-label)}
   .acct-links a{color:var(--water);cursor:pointer;text-decoration:none;font-weight:600}
   .acct-err{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#fdf0ee;
-    color:#8c3b2e;font-size:13px;line-height:1.4}
+    color:#8c3b2e;font-size:var(--fs-small);line-height:1.4}
   .acct-ok{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#e7f4ea;
-    color:#1e6b39;font-size:13px;line-height:1.4}
+    color:#1e6b39;font-size:var(--fs-small);line-height:1.4}
   .acct-me{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .acct-ava{width:44px;height:44px;border-radius:50%;background:var(--water);color:#fff;
-    font-size:19px;font-weight:700;display:grid;place-items:center;flex:none}
-  .acct-me b{font-size:15px;word-break:break-all}
-  .acct-me small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    font-size:var(--fs-title);font-weight:700;display:grid;place-items:center;flex:none}
+  .acct-me b{font-size:var(--fs-body);word-break:break-all}
+  .acct-me small{display:block;color:var(--muted);font-size:var(--fs-label);margin-top:2px}
   .acct-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
   .acct-stat{background:var(--sand);border-radius:12px;padding:11px;text-align:center}
-  .acct-stat b{display:block;font-size:19px}
-  .acct-stat span{font-size:11.5px;color:var(--muted)}
+  .acct-stat b{display:block;font-size:var(--fs-title)}
+  .acct-stat span{font-size:var(--fs-label);color:var(--muted)}
   #accountBtn .acct-dot{display:inline-block;width:7px;height:7px;border-radius:50%;
     background:#1e9e59;margin-left:5px;vertical-align:1px}
   .acct-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sand-2);
     border-radius:12px;padding:4px;margin-bottom:16px}
   .acct-seg button{border:none;background:transparent;padding:9px 4px;border-radius:9px;
-    font-weight:650;font-size:13.5px;color:var(--muted);cursor:pointer;transition:all .18s ease}
-  .acct-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(27,35,32,.12)}
-  .acct-hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
+    font-weight:650;font-size:var(--fs-small);color:var(--muted);cursor:pointer;transition:all .18s ease}
+  .acct-seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .acct-hint{font-size:var(--fs-label);color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
   .acct-rank{border-radius:14px;padding:13px 14px;margin:0 0 14px;color:#fff;position:relative;overflow:hidden}
   .acct-rank .rk-row{display:flex;align-items:baseline;gap:8px}
-  .acct-rank b{font-size:17px;letter-spacing:-.2px}
-  .acct-rank .rk-n{margin-left:auto;font-size:12px;opacity:.9}
+  .acct-rank b{font-size:var(--fs-body);letter-spacing:-.2px}
+  .acct-rank .rk-n{margin-left:auto;font-size:var(--fs-label);opacity:.9}
   .acct-rank .rk-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:9px;overflow:hidden}
   .acct-rank .rk-bar i{display:block;height:100%;width:0%;background:#fff;border-radius:99px;
     transition:width .8s .15s cubic-bezier(.2,.8,.2,1)}
-  .acct-rank .rk-next{font-size:11.5px;opacity:.92;margin-top:7px}
+  .acct-rank .rk-next{font-size:var(--fs-label);opacity:.92;margin-top:7px}
   .acct-sec{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
   .acct-sec>button{width:100%;display:flex;align-items:center;gap:9px;padding:12px 14px;border:none;
-    background:none;font:inherit;font-weight:650;font-size:14px;cursor:pointer;color:var(--ink)}
-  .acct-sec>button .n{margin-left:auto;font-size:12px;color:var(--muted);background:var(--sand);
+    background:none;font:inherit;font-weight:650;font-size:var(--fs-small);cursor:pointer;color:var(--ink)}
+  .acct-sec>button .n{margin-left:auto;font-size:var(--fs-label);color:var(--muted);background:var(--sand);
     padding:2px 9px;border-radius:99px}
-  .acct-sec>button .c{color:#c0b8a8;font-size:12px;transition:transform .25s ease;margin-left:2px}
+  .acct-sec>button .c{color:#c0b8a8;font-size:var(--fs-label);transition:transform .25s ease;margin-left:2px}
   .acct-sec.open>button .c{transform:rotate(90deg);color:var(--water)}
   .acct-sec .lst{display:none;border-top:1px solid var(--sand-2)}
   .acct-sec.open .lst{display:block;max-height:240px;overflow-y:auto}
@@ -507,11 +507,11 @@ window.Account = (() => {
     background:none;font:inherit;text-align:left;cursor:pointer;border-bottom:1px solid #f6f1e8}
   .acct-row:last-child{border-bottom:none}
   .acct-row:hover{background:#fbf8f2}
-  .acct-row .nm{font-size:13.5px;font-weight:600}
-  .acct-row .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
-  .acct-row .go{margin-left:auto;color:#c0b8a8;font-size:13px}
+  .acct-row .nm{font-size:var(--fs-small);font-weight:600}
+  .acct-row .sub{display:block;font-size:var(--fs-label);color:var(--muted);margin-top:1px}
+  .acct-row .go{margin-left:auto;color:#c0b8a8;font-size:var(--fs-small)}
   .acct-row .e{flex:0 0 20px;text-align:center}
-  .acct-empty{padding:14px;font-size:12.5px;color:var(--muted);text-align:center}`;
+  .acct-empty{padding:14px;font-size:var(--fs-label);color:var(--muted);text-align:center}`;
 
   const GOOGLE_SVG = `<svg width="17" height="17" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.7l6.2 5.2C36.9 40.2 44 35 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>`;
 
@@ -649,7 +649,7 @@ window.Account = (() => {
           <div class="lst">${rowsFor(beenIds)}</div>
         </div>
         <button class="acct-btn ghost" id="acctOut" style="margin-top:6px">Sign out</button>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px">
+        <p style="font-size:var(--fs-label);color:var(--muted);margin-top:12px">
           Signing out keeps everything on this phone; it just stops syncing.</p>`;
 
       // animate the rank bar in
