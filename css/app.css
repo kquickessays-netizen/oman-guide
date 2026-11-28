@@ -4280,7 +4280,9 @@ body{background:#fff;background-image:none}
   border-bottom:1px solid var(--bar-line);
   box-shadow:none;overflow:visible;isolation:auto;
 }
-.topbar::before,.topbar::after{content:none;animation:none}
+/* background:none matters: without it the browser still downloads the old
+   banner photo for a layer that is never drawn */
+.topbar::before,.topbar::after{content:none;background:none;animation:none}
 .topbar-inner{padding:10px 16px;gap:10px}
 
 .brand{color:var(--ink);gap:10px}
@@ -4299,23 +4301,25 @@ body{background:#fff;background-image:none}
 .brand-text small{color:var(--muted);font-size:var(--fs-label);letter-spacing:0}
 
 .topbar .pill-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.topbar .pill-cta{box-shadow:none}
 .topbar .hud,.topbar .hud *{color:var(--ink)}
 
-/* phones: name + logo on the left, sign-in as a round icon, one button */
+/* One button in the header: Sign in. The gold "Book a trip" pill is off (the
+   Book & plan tab does that job), and Sign in takes its room: a full button
+   with its label on every screen, phones included. */
+.topbar #unlockBtn{display:none}
+.topbar-actions #accountBtn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--fs-small);font-weight:700;padding:9px 16px;
+  max-width:170px;overflow:hidden;text-overflow:ellipsis;
+}
+.topbar-actions #accountBtn .ic{width:17px;height:17px}
+
+/* phones: logo + name on the left, Sign in on the right */
 @media(max-width:640px){
   .brand-text small{display:none}
-  #accountBtn{
-    position:relative;width:36px;height:36px;padding:0;border-radius:50%;
-    display:inline-grid;place-items:center;font-size:0;
-  }
-  #accountBtn .ic{width:18px;height:18px}
-  #accountBtn .acct-dot{position:absolute;top:0;right:0;margin:0}
   .topbar-inner{padding:10px 14px;gap:8px}
   .brand{gap:8px}
   .brand-mark svg{width:34px;height:34px}
-  .topbar-actions{gap:6px}
-  .topbar-actions .pill-cta{padding:9px 12px}
 }
 /* the narrowest phones: the name steps down one size instead of being cut */
 @media(max-width:374px){
@@ -4323,11 +4327,11 @@ body{background:#fff;background-image:none}
 }
 
 /* ---------------------------------------------------------------- tabs
-   Phones: a white bar at the bottom, grey icons and labels, the tab you are
-   on in the brand colour. No coloured slab, no white pill. */
+   Phones: a bar at the bottom in the same soft shade as the top bar, grey
+   icons and labels, the tab you are on in the brand colour. */
 @media(max-width:640px){
   .tabs{
-    background:#fff;border-top:1px solid var(--line);box-shadow:none;
+    background:var(--bar);border-top:1px solid var(--bar-line);box-shadow:none;
     padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
   }
   .tab{color:#6a6a6a;font-weight:600;gap:3px}
