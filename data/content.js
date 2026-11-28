@@ -1299,7 +1299,12 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
       name: "Wadi Al Hoqain, the trenches",
       tagline: "Sulfur-blue water in carved rock channels, and it's easy if you can swim.",
       blurb: "Long, straight rock trenches filled with pale-blue, sulfur-rich water, south of Rustaq. No serious hike, no scramble, you walk in, float and swim down the channels, and wonder why nobody told you about it sooner. From my wadi series: one of the easiest in terms of hiking, but it would definitely need a decent swim.",
-      img: "",
+      img: "assets/wadis/wadi-al-hoqain.jpg",
+      imgCredit: "Photo: @hussain_explores",
+      gallery: [
+        { src: "assets/wadis/wadi-al-hoqain-2.jpg", credit: "Photo: @hussain_explores" },
+        { src: "assets/wadis/wadi-al-hoqain-3.jpg", credit: "Photo: @hussain_explores" }
+      ],
       region: "rustaq", coords: [23.536809,57.340301],
       hours: 3, fitness: 1, needs4x4: false, swim: true, kidOk: true,
       months: [10,11,12,1,2,3,4],
@@ -5313,10 +5318,12 @@ region: "rustaq", coords: [23.14337, 57.73537],
       name: "Batch",
       tagline: "Al Khoud's cute one. Also has a branch in Mall of Oman.",
       blurb: "Aesthetic little specialty café in Al Khoud with some of the friendliest staff in Muscat and bakes worth the drive, the maritozzo has fans.",
-      // No photo yet. The field is REMOVED rather than left pointing at a
-      // file that 404s: a declared-but-missing photo rendered an empty frame
-      // in the feed, while no field at all renders the designed placeholder.
-      // Drop a cafe-batch.jpg into assets/food and restore this line.
+      img: "assets/food/cafe-batch.jpg",
+      imgCredit: "Photo: @hussain_explores",
+      gallery: [
+        { src: "assets/food/cafe-batch-2.jpg", credit: "Photo: @hussain_explores" },
+        { src: "assets/food/cafe-batch-3.jpg", credit: "Photo: @hussain_explores" }
+      ],
       region: "muscat", coords: [23.6207, 58.2122], // Batch — pin confirmed by Hussain
       hours: 1, fitness: 1, needs4x4: false, swim: false, kidOk: true,
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
@@ -5617,7 +5624,13 @@ region: "muscat", coords: [23.6214424, 58.5626468],
       name: "Al Sharaa Mills & Dates",
       tagline: "The shop I send everyone to before they fly home.",
       blurb: "A family mills-and-dates company going since 1972: dates by the kilo, sesame tahini, date molasses, Omani coffee, spices, honey and stone-ground flours, farm-to-shop, at local prices instead of airport prices. The Al Rusail (Seeb) branch is the convenient one before a flight; there's a branch in Bahla for the Nizwa run, plus their own web shop and Talabat delivery.",
-      img: "", region: "muscat", coords: [23.545, 58.135],
+      img: "assets/shopping/shop-al-sharaa.jpg",
+      imgCredit: "Photo: @hussain_explores",
+      gallery: [
+        { src: "assets/shopping/shop-al-sharaa-2.jpg", credit: "Photo: @hussain_explores" },
+        { src: "assets/shopping/shop-al-sharaa-3.jpg", credit: "Photo: @hussain_explores" }
+      ],
+      region: "muscat", coords: [23.545, 58.135],
       hours: 1, fitness: 1, needs4x4: false, swim: false, kidOk: true,
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
       tags: ["shopping","food"], guide: "",
