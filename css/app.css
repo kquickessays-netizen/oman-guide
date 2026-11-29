@@ -4406,14 +4406,30 @@ body{background:#fff;background-image:none}
 
 /* ---------------------------------------------------------------- place cards
    (js/look.js marks them .lk-place; itinerary cards are left as they were)
-   Smaller than before (148px, was 176). On the photo: the pills for the kind
-   and Reel, the name, and the facts line: level · time · location.
+   On the photo: the pills for the kind and Reel, the name, and the facts
+   line: level · time · location.
    js/look.js moves the location from the pills into that line.
    The "In season" badge and the one-line pitch are off the card; both are
-   still on the place page. */
-.card.lk-place{--card-photo-h:148px}
+   still on the place page.
+   29 Nov 2026: the photo is taller (200px, was 148), the dark fade under
+   the text is lighter (.30 / .68, was .55 / .82), and the save and
+   been-here buttons are drawn smaller (30px, was 40). */
+.card.lk-place{--card-photo-h:200px}
 .card.lk-place .season-badge,
 .card.lk-place .ov-tag{display:none}
+.card.lk-place .card-overlay{
+  background:linear-gradient(180deg,rgba(10,25,22,0) 0%,rgba(10,25,22,.30) 45%,rgba(10,25,22,.68) 100%);
+}
+/* Drawn at 30px, but each still takes taps on a 40px square (the ::after),
+   because the tick changes rank state and a small target gets mis-tapped.
+   The tick sits at 50px so the two tap squares meet and do not overlap. */
+.card.lk-place .save-heart,
+.card.lk-place .been-check{width:30px;height:30px}
+.card.lk-place .been-check{top:50px}
+.card.lk-place .save-heart svg,
+.card.lk-place .been-check svg{width:15px;height:15px}
+.card.lk-place .save-heart::after,
+.card.lk-place .been-check::after{content:"";position:absolute;inset:-5px}
 /* the location, now a plain item in the facts line (same look as the time) */
 .card.lk-place .statline .chip-region{
   background:none;border:0;border-radius:0;padding:0;box-shadow:none;
