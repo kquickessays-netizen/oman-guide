@@ -941,7 +941,7 @@ window.OMAN_PREMIUM = {
       "Check tides before camping low, the flats flood far and fast.",
       "Best moon phase, full moon on white dunes is its own show."
     ],
-    guideNote: "First time on serious sand? Go with someone who's done it. runs Sugar Dunes trips."
+    guideNote: "First time on serious sand? Go with someone who's done it."
   },
 
   "fanja": {
