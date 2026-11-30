@@ -135,6 +135,7 @@ window.Account = (() => {
       if (event === "SIGNED_IN" && !was && me) afterLogin();
       if (event === "PASSWORD_RECOVERY") openModal("recover");
       if (event === "SIGNED_OUT") { me = null; paintButton(); }
+      settled = true; tell();
     });
     return sb;
   }
@@ -237,14 +238,34 @@ window.Account = (() => {
      nothing until they open the panel — no CDN fetch for the 95% who
      never sign in. The URL hash check catches the return leg of the
      confirmation / magic-link / Google redirects. */
-  function hasSession() {
+  function storedToken() {
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (/^sb-.*-auth-token$/.test(k)) return true;
       }
     } catch {}
-    return !!AUTH_FRAG || !!EMAIL_LINK || /access_token=|refresh_token=|type=recovery|code=/.test(location.hash + location.search);
+    return false;
+  }
+  function hasSession() {
+    return storedToken() || !!AUTH_FRAG || !!EMAIL_LINK || /access_token=|refresh_token=|type=recovery|code=/.test(location.hash + location.search);
+  }
+
+  /* SIGNED IN, AS FAR AS THE PAGE CAN TELL RIGHT NOW (30 Nov 2026).
+     The two free plans open for anyone signed in (app.js, leadOwned), and
+     app.js draws the Itineraries cards before the auth library has even
+     loaded. So until the library has answered, a stored session counts as
+     signed in: a returning reader sees the plans open from the first paint.
+     Whenever the answer changes (sign in, sign out, a stored session that
+     turned out dead) the page is told once through "oman:auth" and redraws. */
+  let settled = false;
+  const signedIn = () => !!me || (!settled && storedToken());
+  let told = signedIn();
+  function tell() {
+    const now = signedIn();
+    if (now === told) return;
+    told = now;
+    window.dispatchEvent(new CustomEvent("oman:auth", { detail: now }));
   }
 
   function init() {
@@ -252,6 +273,7 @@ window.Account = (() => {
       client();
       return sb.auth.getSession().then(({ data }) => {
         me = (data.session && data.session.user) || null;
+        settled = true; tell();
 
         /* An email link on our own address (see EMAIL_LINK). verifyOtp
            signs the person in, and the auth listener does the rest: the
@@ -571,9 +593,17 @@ window.Account = (() => {
     back.querySelector("#acctClose").onclick = closeModal;
     return back;
   }
-  function closeModal() { const b = $id("acctBackdrop"); if (b) b.hidden = true; }
+  /* Why the panel was opened, when it wasn't the header button: a locked
+     free plan passes { title, lead } and the signed-out view says that
+     instead of the general "Your account" lines. Gone again on close. */
+  let pitch = null;
+  function closeModal() { const b = $id("acctBackdrop"); if (b) b.hidden = true; pitch = null; }
 
-  function openModal(view) {
+  function openModal(view, why) {
+    pitch = (why && why.title) ? why : null;
+    // Opened for any other reason (header, a review, a question): app.js must
+    // not pop a plan open after this sign-in, so forget the one it remembered.
+    if (!pitch) { try { localStorage.removeItem("oman_plan_want"); } catch {} }
     const back = modalRoot();
     back.hidden = false;
     const body = back.querySelector("#acctBody");
@@ -666,7 +696,7 @@ window.Account = (() => {
         window.dispatchEvent(new CustomEvent("oman:openspot", { detail: r.dataset.open }));
       });
       body.querySelector("#acctOut").onclick = () => {
-        client().auth.signOut().then(() => { me = null; paintButton(); render("login"); });
+        client().auth.signOut().then(() => { me = null; paintButton(); render("login"); tell(); });
       };
       return;
     }
@@ -697,9 +727,9 @@ window.Account = (() => {
        and reviews get prefilled with. */
     const mode = view === "signup" ? "signup" : "signin";
     body.innerHTML = `
-      <h2>Your account</h2>
-      <p>Free. Your ♥ saves, ✓ been-theres, reviews and explorer rank follow
-         you onto any phone — and the guide works exactly the same without it.</p>
+      <h2>${pitch ? esc(pitch.title) : "Your account"}</h2>
+      <p>${pitch ? esc(pitch.lead || "") : `Free. Your ♥ saves, ✓ been-theres, reviews and explorer rank follow
+         you onto any phone. Signing in also opens the two free plans.`}</p>
       <div class="acct-seg" role="tablist">
         <button id="segIn"${mode === "signin" ? ' class="on"' : ""}>Sign in</button>
         <button id="segUp"${mode === "signup" ? ' class="on"' : ""}>Create account</button>
@@ -857,7 +887,9 @@ window.Account = (() => {
   return {
     enabled: enabled,
     user: () => me,
+    signedIn: signedIn,
     open: openModal,
+    close: closeModal,
     pushSave: pushSave,
     pushBeen: pushBeen,
     review: review

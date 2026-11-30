@@ -9,15 +9,31 @@
    only when the sheet is scrolled to the very top and the finger moves
    straight down, so reading, scrolling and the photo slider are untouched.
    Phones only (under 760px): on laptops the sheets sit centred and have an X.
-   Nothing in app.js changes. */
+   Nothing in app.js changes.
+
+   30 Nov 2026: the trip cards on Book & plan (.tr-sheet inside .bp-pop: a
+   trip, Plan my trip) pull to close the same way. They are not .sheet
+   panels, so they get their own handle, backdrop and close path below. */
 (function () {
   var HANDLE = 44;          // px from the top of the sheet that always drags
   var s = null;             // the drag in progress
 
   function phone() { return !matchMedia('(min-width:760px)').matches; }
+  function isTrip(p) { return p.classList.contains('tr-sheet'); }
   function backdropOf(p) {
+    if (isTrip(p)) return p.parentNode ? p.parentNode.querySelector('.bp-pop-bg') : null;
     var b = p.previousElementSibling;
     return b && b.classList.contains('sheet-backdrop') ? b : null;
+  }
+  function closeOf(p) {     // each panel's own close path, so its cleanup runs
+    if (isTrip(p)) {
+      var pop = p.closest('.bp-pop'), tx = p.querySelector('.tr-x');
+      if (pop && typeof pop.__close === 'function') pop.__close();
+      else if (tx) tx.click();
+      return;
+    }
+    var x = p.querySelector(':scope > .sheet-close');
+    if (x) x.click();
   }
   function reset(p, b) {
     p.style.transition = ''; p.style.transform = '';
@@ -26,7 +42,7 @@
 
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1 || !phone()) return;
-    var p = e.target.closest && e.target.closest('.sheet');
+    var p = e.target.closest && e.target.closest('.sheet, .tr-sheet');
     if (!p || p.hidden) return;
     var t = e.touches[0], top = p.getBoundingClientRect().top;
     var onHandle = t.clientY - top < HANDLE && !e.target.closest('button,a,input,textarea,select');
@@ -65,8 +81,7 @@
       d.p.style.transform = 'translateY(100%)';
       if (d.b) d.b.style.opacity = '0';
       setTimeout(function () {
-        var x = d.p.querySelector(':scope > .sheet-close');
-        if (x) x.click();
+        closeOf(d.p);
         reset(d.p, d.b);
       }, 200);
     } else {
@@ -80,6 +95,10 @@
 
   // a slightly wider handle reads as grabbable
   var st = document.createElement('style');
-  st.textContent = '@media(max-width:759px){.sheet::before{width:52px;height:5px}}';
+  st.textContent = '@media(max-width:759px){.sheet::before{width:52px;height:5px}' +
+    /* the trip cards wear the same handle as a place card */
+    '.tr-sheet::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:4;' +
+    'width:52px;height:5px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:var(--shadow);' +
+    'pointer-events:none}}';
   document.head.appendChild(st);
 })();
