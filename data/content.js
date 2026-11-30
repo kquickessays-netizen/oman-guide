@@ -1097,7 +1097,7 @@ region: "dakhiliyah", coords: [23.05246, 57.46948],
       verify: true
     },
     {
-      id: "wadi-ghul", held: true, cat: "wadis", free: false, type: "Canyon",
+      id: "wadi-ghul", cat: "wadis", free: false, type: "Canyon",
       name: "Wadi Ghul / Wadi Nakhar",
       tagline: "The floor of Oman's Grand Canyon.",
       blurb: "Everyone photographs this canyon from the rim at Jabal Shams. Far fewer people drive into the bottom of it, up the Ghul–Nakhar track with 1,000m walls closing in on either side. It reframes the whole mountain.",
@@ -1111,8 +1111,8 @@ region: "dakhiliyah", coords: [23.05246, 57.46948],
       months: [10,11,12,1,2,3,4],
       tags: ["photography","hiking","culture"],
       guide: "recommended",
-      hikeTime: "Optional, you can drive most of it, or walk the canyon floor for hours",
-      swimTime: "None reliably, it's a dry canyon most of the year",
+      hikeTime: "Optional. The marked hike from Al Nakhar to the pool is just under 3 km, about 45 min each way",
+      swimTime: "Only if you hike: there is a natural pool in a cave-like spot partway up the mountain",
       bring: {
         essential: ["4×4, the track degrades fast past Al Hajir", "Water", "Full tank of fuel"],
         optional: ["Wide lens, the walls do not fit in a phone frame", "Jacket if you're pairing it with the Jabal Shams rim (it's cold up top)", "Offline map, signal drops"]
@@ -1121,13 +1121,30 @@ region: "dakhiliyah", coords: [23.05246, 57.46948],
         "Difficulty": "Easy on foot, hard on the car",
         "Time needed": "Half day",
         "Hike": "Optional",
-        "Swim": "No",
+        "Swim": "Only if you hike",
         "Vehicle": "4×4 required past Al Hajir",
         "Best season": "Oct–Apr",
-        "Entry fee": "Free"
+        "Entry fee": "Free",
+        "Kids": "Yes for the drive. On the hike they need a lot of help: inclines, metal stairs and chains"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Wadi+Ghul+Oman",
-      verify: true
+      verify: true,
+      gettingThere: [
+        "About 2.5 hrs from Muscat: Route 15 to Nizwa, on to Al Hamra, then the Jabal Shams road as far as Ghul village.",
+        "The track into the canyon starts at Ghul and runs up the wadi bed, past Al Hajir, to Al Nakhar village at the end. Past Al Hajir it is 4×4 only.",
+        "No 4×4? Park at the canyon mouth and walk in as far as you like.",
+        "Don't drive in if rain is forecast on the mountain. The track floods and washes out."
+      ],
+      whatYoullDo: [
+        "Stop at the canyon mouth for the ruins of old Ghul on the slope above the palms.",
+        "Drive or walk up the wadi bed with the walls rising about 1,000m on either side.",
+        "Al Nakhar, at the end of the track, is a small village with gardens, most of it abandoned.",
+        "From there a marked path climbs to a natural pool in a cave-like spot: just under 3 km, about 45 min each way. Metal stairs and chains help on the steep parts."
+      ],
+      tips: [
+        "Check the mountain forecast before you drive in, not the Muscat one.",
+        "This hike and the Balcony Walk on the same day is tiring. Give each its own day if you can."
+      ]
     },
     {
       id: "wadi-hawer", cat: "wadis", free: true, type: "Wadi",
@@ -1428,6 +1445,108 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
         "Experienced 4×4 drivers can carry on up the wadi bed, carefully.",
       ],
       verify: true
+    },
+    {
+      id: "wadi-qurai", cat: "wadis", free: true, type: "Wadi",
+      name: "Wadi Qurai",
+      tagline: "A hike to reach a natural swimming pool.",
+      blurb: "You walk along an old falaj on the mountainside, then scramble over smooth rock past a chain of clear pools to a waterfall pool between high cliffs. Just under an hour from Muscat, any car. Go in the morning, while the wadi is still in shade.",
+      img: "assets/wadis/wadi-qurai.jpg",
+      gallery: [
+        { src: "assets/wadis/wadi-qurai-3.jpg" },
+        { src: "assets/wadis/wadi-qurai-4.jpg" }
+      ],
+      region: "dakhiliyah", coords: [23.169, 57.84737],
+      hours: 3, fitness: 2, needs4x4: false, swim: true, kidOk: true,
+      months: [10,11,12,1,2,3,4],
+      tags: ["swimming","hiking","photography"],
+      guide: "",
+      bring: {
+        essential: ["Hiking shoes with grip", "Water", "Food or snacks", "Sunscreen", "Proper swimwear"],
+        optional: ["Goggles, the water is clear"]
+      },
+      stats: {
+        "Difficulty": "Easy to moderate, with some scrambling",
+        "Time needed": "2–3 hrs",
+        "Hike": "About 1.2 km each way to the big pool",
+        "Swim": "Yes, clear natural rock pools",
+        "Vehicle": "Any car, paved all the way",
+        "Trail": "Colored trail markers. Self-guided, or go with a licensed guide",
+        "Best season": "Oct–Apr, in the morning",
+        "Entry fee": "Free",
+        "Kids": "About 7 and up, with adult help"
+      },
+      mapUrl: "https://maps.app.goo.gl/ncRznWa92SCRd1Qh7",
+      verify: true,
+      gettingThere: [
+        "Take Route 15 from Muscat toward Nizwa, about 1 hour.",
+        "Exit at Samail and follow the paved road into Wadi Qurai. A normal car is fine.",
+        "Park at the end of the road, near the village farms.",
+        "Follow the colored trail markers along the falaj to the pools."
+      ],
+      whatYoullDo: [
+        "Walk along the falaj, the old irrigation channel, with the mountains above you.",
+        "Expect cattle and goats wandering the wadi with you.",
+        "Scramble over the rocks to the pools.",
+        "Swim and rest in the clear natural pools."
+      ],
+      tips: [
+        "Take the rocks slowly, most of them are slippery.",
+        "Go in the morning, the wadi is still in shade."
+      ]
+    },
+    {
+      id: "wadi-al-muaydin", cat: "wadis", free: true, type: "Wadi",
+      name: "Wadi Al Muaydin",
+      tagline: "A falaj walk, a short scramble, and pool after pool.",
+      blurb: "A short hike at the foot of Jabal Akhdar, just above Birkat Al Mouz. You start along an old falaj, then climb gently into the wadi over boulders, past a string of natural swimming pools between steep cliffs.",
+      img: "assets/wadis/wadi-al-muaydin.jpg",
+      gallery: [
+        { src: "assets/wadis/wadi-al-muaydin-2.jpg" },
+        { src: "assets/wadis/wadi-al-muaydin-3.jpg" }
+      ],
+      region: "dakhiliyah", coords: [22.99365, 57.66566],
+      hours: 4, fitness: 2, needs4x4: true, swim: true, kidOk: true,
+      months: [10,11,12,1,2,3,4],
+      tags: ["swimming","hiking","photography"],
+      guide: "",
+      bring: {
+        essential: ["Grippy shoes for the boulders", "2L water per person", "Sun hat and sunscreen", "Swimwear (modest)"],
+        optional: ["Water shoes", "Snacks", "Small towel", "Dry bag for your phone"]
+      },
+      stats: {
+        "Difficulty": "Easy to moderate (some bouldering)",
+        "Time needed": "4 hrs (with swimming)",
+        "Hike": "~1 hr",
+        "Swim": "Yes, many natural pools",
+        "Vehicle": "4×4 for the last 5 km of rocky track",
+        "Best season": "Oct–Apr",
+        "Best time": "Early morning",
+        "Entry fee": "Free",
+        "Kids": "Yes, with help on the boulders"
+      },
+      mapUrl: "https://maps.app.goo.gl/ZfY9hfgF68dAhEM69",
+      verify: false,
+      gettingThere: [
+        "1h45 from Muscat or 25 min from Nizwa, Route 15 to Birkat Al Mouz.",
+        "Drive through the village toward the mountain. The wadi road turns off before the Jabal Akhdar police checkpoint.",
+        "The last 5 km is a rocky track up the wadi. Take a 4×4.",
+        "Park where the track ends and start walking along the falaj into the wadi."
+      ],
+      whatYoullDo: [
+        "Walk along the falaj.",
+        "Leave the falaj and head up the wadi on a gentle incline.",
+        "Scramble over boulders between steep cliffs.",
+        "Stop and swim in the natural pools along the way.",
+        "Come back the same way."
+      ],
+      tips: [
+        "Start early, there is little shade once the sun is high.",
+        "Don't go if rain is forecast on the mountain, flash floods come down the gorge fast.",
+        "Don't swim or wash in the falaj, villagers use the water.",
+        "Swim in a T-shirt and shorts, you are close to a village.",
+        "Pair it with the old village of Birkat Al Mouz at the wadi entrance."
+      ]
     },
 
     /* ═════════════════════════════════════════════════════════════ BEACHES */
@@ -2402,21 +2521,21 @@ region: "muscat", coords: [23.5336219, 58.681134],
       ]
     },
     {
-      id: "nizwa-goat-market", held: true, cat: "experiences", free: false, type: "Souq",
+      id: "nizwa-goat-market", cat: "experiences", free: false, type: "Souq",
       name: "Nizwa Friday goat market",
       tagline: "Sunrise, one auction ring, and half the interior's livestock.",
       blurb: "Every Friday before the heat, herders circle goats and cattle around a ring of buyers at Nizwa's souq, bidding as they walk. It's loud, it's real, it's been happening for centuries, and visitors are welcome to stand in the middle of it. The best free cultural show in Oman.",
-      img: "assets/experiences/nizwa-goat-market.jpg",
+      img: "assets/experiences/nizwa-goat-market-5.jpg",
       imgCredit: "Photo: Andries Oudshoorn · CC BY-SA 2.0 · Wikimedia Commons",
-      gallery: [
-        { src: "assets/experiences/nizwa-goat-market-2.jpg", credit: "Photo: Andries Oudshoorn · CC BY-SA 2.0 · Wikimedia Commons" },
-        { src: "assets/experiences/nizwa-goat-market-3.jpg", credit: "Photo: Andries Oudshoorn · CC BY-SA 2.0 · Wikimedia Commons" }
-      ],
       region: "dakhiliyah", coords: [22.933, 57.531],
       hours: 2, fitness: 1, needs4x4: false, swim: false, kidOk: true,
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
       tags: ["culture","photography"],
       guide: "",
+      bring: {
+        essential: ["Closed shoes, the ring is dusty and full of animals", "Modest clothing"],
+        optional: ["Cash for dates and halwa in the souq after"]
+      },
       stats: {
         "Best for": "The real Oman, no ticket",
         "When": "Fridays only, ~6:30–9am, earlier is better",
@@ -2440,7 +2559,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       ]
     },
     {
-      id: "harat-al-aqr", held: true, cat: "experiences", free: false, type: "Village",
+      id: "harat-al-aqr", cat: "experiences", free: false, type: "Village",
       name: "Harat Al Aqr, Nizwa's old quarter",
       tagline: "The mudbrick district behind the fort, quietly coming back to life.",
       blurb: "A restored quarter of lanes, carved doors and courtyard houses a few minutes from Nizwa Fort, now dotted with small cafés and craft rooms. The slow hour between the fort and the drive on.",
@@ -2455,6 +2574,10 @@ region: "muscat", coords: [23.5336219, 58.681134],
       months: [10,11,12,1,2,3,4],
       tags: ["culture","photography","food"],
       guide: "",
+      bring: {
+        essential: ["Modest clothing, people live here"],
+        optional: ["Camera for the carved doors"]
+      },
       stats: {
         "Best for": "A slow wander + coffee",
         "Time needed": "45 min – 1.5 hrs",
@@ -2477,7 +2600,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       ]
     },
     {
-      id: "national-museum", held: true, cat: "experiences", free: false, type: "Museum",
+      id: "national-museum", cat: "experiences", free: false, type: "Museum",
       name: "National Museum of Oman",
       tagline: "The country's story, told properly. Do it on day one.",
       blurb: "Opposite the Sultan's palace in Old Muscat, the National Museum lays out five thousand years, seafaring, forts, silver, dhows, Islamic art, in a building that's a pleasure to be in. An hour here makes every fort and souq afterwards make more sense.",
@@ -2492,11 +2615,15 @@ region: "muscat", coords: [23.5336219, 58.681134],
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
       tags: ["culture"],
       guide: "",
+      bring: {
+        essential: ["A bank card, the ticket desk takes Visa or Mastercard only", "Your ID, the desk asks for it"],
+        optional: []
+      },
       stats: {
         "Best for": "Context before the road trip",
-        "Hours": "Daily 10am–5pm, tickets until 4:30 (official)",
+        "Hours": "Daily 10am–6pm, ticket desk closes 5:30pm",
         "Time needed": "1.5–3 hrs",
-        "Entry": "OMR 5 foreign visitors, card payment only",
+        "Entry": "OMR 5 for tourists, card only (Visa or Mastercard)",
         "Where": "Old Muscat, opposite Al Alam Palace"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=23.61467,58.5926",
@@ -2511,7 +2638,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       ],
       tips: [
         "Air-conditioned, it's the perfect 1pm-heat move.",
-        "Friday it opens only in the afternoon, plan around it."
+        "Open every day of the year except the first two days of each Eid."
       ]
     },
     {
@@ -3440,16 +3567,16 @@ region: "muscat", coords: [23.5336219, 58.681134],
       verify: true
     },
     {
-      id: "jabal-shams", held: true, cat: "mountains", top: true, free: false, type: "Hike",
+      id: "jabal-shams", cat: "mountains", top: true, free: false, type: "Hike",
       name: "Jabal Shams, the Balcony Walk",
       tagline: "Oman's Grand Canyon, and the hike along its rim.",
-      blurb: "8.7km out-and-back along the rim of the canyon to an abandoned village. Exposed edges, huge views, and cold air at 2,000m, bring a jacket, even here.",
+      blurb: "8.7km out-and-back along the rim of the canyon to the abandoned village of As Sab (Sab Bani Khamis). Exposed edges, huge views, and cold air at 2,000m, bring a jacket, even here.",
       img: "assets/experiences/jabal-shams.jpg",
       imgCredit: "Photo: Andries Oudshoorn · CC BY-SA 2.0 · Wikimedia Commons",
       gallery: [
         { src: "assets/mountains/jabal-shams-2.jpg", credit: "Photo: Davide Mauro · CC BY-SA 4.0 · Wikimedia Commons" },
         { src: "assets/mountains/jabal-shams-3.jpg", credit: "Photo: Davide Mauro · CC BY-SA 4.0 · Wikimedia Commons" }
-      ], region: "dakhiliyah", coords: [23.22656, 57.20106],
+      ], region: "dakhiliyah", coords: [23.19358, 57.20138],
       hours: 6, fitness: 4, needs4x4: true, swim: false, kidOk: false,
       months: [10,11,12,1,2,3,4],
       tags: ["hiking","photography","adrenaline","mountains"],
@@ -3462,7 +3589,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       whatYoullDo: [
         "Walk the W6 'Balcony Walk': 8.7km out-and-back, waymarked red-white-yellow.",
         "The path is a ledge cut into the canyon wall, wide enough, but the drop is real. Know that before you start.",
-        "It ends at As Sab, an abandoned village tucked under the rim.",
+        "It ends at As Sab (Sab Bani Khamis), an abandoned village tucked under the rim.",
         "Turn around and walk back the same way. Allow 4–5 hrs in total.",
         "Bring a jacket: at 2,000m it's cold and windy even when Muscat is baking."
       ],
@@ -3485,13 +3612,14 @@ region: "muscat", coords: [23.5336219, 58.681134],
         "Swim": "No",
         "Vehicle": "4×4 recommended for the final stretch",
         "Best season": "Oct–Apr",
-        "Entry": "Free"
+        "Entry": "Free",
+        "Kids": "From about 11 years old, with some help"
       },
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=23.22656,57.20106",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=23.19358,57.20138",
       verify: true
     },
     {
-      id: "nizwa", held: true, cat: "experiences", top: true, free: false, type: "Fort",
+      id: "nizwa", cat: "experiences", top: true, free: false, type: "Fort",
       name: "Nizwa Fort & Souq",
       tagline: "Old Oman, still very much alive.",
       blurb: "The fort tower, the souq stalls, silver, dates, pottery, spices, and, if you time it for a Friday morning, the livestock souq, which is a genuine spectacle.",
@@ -3585,15 +3713,15 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       verify: true
     },
     {
-      id: "al-hoota-cave", held: true, cat: "mountains", free: false, type: "Cave",
+      id: "al-hoota-cave", cat: "mountains", free: false, type: "Cave",
       name: "Al Hoota Cave",
       tagline: "Two million years old, and the only show cave in Arabia.",
       blurb: "4.5km of cave under the foot of Jabal Shams, with 500m of it opened up and lit. A little train takes you in. It's the easy win on a mountain day, and blissfully cool.",
-      img: "assets/experiences/al-hoota-cave.jpg",
-      imgCredit: "Photo: A1000 · CC0 · Wikimedia Commons",
+      img: "assets/mountains/al-hoota-cave-5.jpg",
+      imgCredit: "Photo: Nisahadi · CC BY-SA 4.0 · Wikimedia Commons",
       gallery: [
-        { src: "assets/mountains/al-hoota-cave-2.jpg", credit: "Photo: Paul IJpelaar · CC BY 3.0 · Wikimedia Commons" },
-        { src: "assets/mountains/al-hoota-cave-3.jpg", credit: "Photo: Ambreen Waseem · CC BY-SA 4.0 · Wikimedia Commons" }
+        { src: "assets/mountains/al-hoota-cave-6.jpg", credit: "Photo: Ambreen Waseem · CC BY-SA 4.0 · Wikimedia Commons" },
+        { src: "assets/mountains/al-hoota-cave-7.jpg", credit: "Photo: Ambreen Waseem · CC BY-SA 4.0 · Wikimedia Commons" }
       ], region: "dakhiliyah", coords: [23.08114, 57.34987],
       hours: 2, fitness: 1, needs4x4: false, swim: false, kidOk: true,
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
@@ -3619,7 +3747,7 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       whatYoullDo: [
         "A little electric train takes you into the mountain.",
         "You walk the lit 500m section: stalactites, a subterranean lake.",
-        "Look for the blind cave fish, they live nowhere else on earth.",
+        "Look for the blind cave fish in the lake.",
         "Two million years old, and the only show cave on the Arabian Peninsula."
       ],
       tips: [
@@ -3714,7 +3842,7 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
 
     /* ── Forts & heritage (added Jul 2026, the castle circuit) ──────────── */
     {
-      id: "bahla-fort", held: true, cat: "experiences", free: false, type: "Fort",
+      id: "bahla-fort", cat: "experiences", free: false, type: "Fort",
       name: "Bahla Fort",
       tagline: "The UNESCO one, Oman's greatest mud-brick fortress.",
       blurb: "The only fort in Oman on the UNESCO World Heritage list, and it earns it: a vast mud-brick citadel rising over a 12km ring of ancient walls, restored over decades. Twenty minutes from Nizwa, do them in one day with Jabrin.",
@@ -3737,9 +3865,9 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
         "Best for": "The one fort to see if you see only one",
         "Time needed": "1.5–2 hrs",
         "Vehicle": "Any car",
-        "Entry": "Small fee",
-        "Status": "UNESCO World Heritage",
-        "Closed": "Check Friday hours"
+        "Hours": "Daily 8am–7pm",
+        "Entry": "Tourists OMR 4, children 6 to 12 OMR 2, under 6 free",
+        "Status": "UNESCO World Heritage"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=22.96358,57.29993",
       verify: true,
@@ -3759,7 +3887,7 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       ]
     },
     {
-      id: "jabrin-castle", held: true, cat: "experiences", free: false, type: "Fort",
+      id: "jabrin-castle", cat: "experiences", free: false, type: "Fort",
       name: "Jabrin Castle",
       tagline: "The most beautiful rooms in any Omani fort, painted ceilings and secret passages.",
       blurb: "Bahla is the fortress; Jabrin is the palace. Built as a scholars' retreat, it has the finest interiors of any castle in the country, painted ceilings, carved balconies, date stores, courts and hidden stairways. If castles usually bore you, this is the one that won't.",
@@ -3776,20 +3904,35 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       guide: "",
       bring: {
         essential: ["A few rial for entry"],
-        optional: ["Combine with Bahla Fort, 15 min apart"]
+        optional: ["Camera for the painted ceilings"]
       },
       stats: {
         "Best for": "Interiors, the painted ceilings",
         "Time needed": "1–1.5 hrs",
         "Vehicle": "Any car",
-        "Entry": "Small fee",
-        "Closed": "Check Friday hours"
+        "Hours": "Daily 7:30am–9pm",
+        "Entry": "Tourists OMR 3, under 6 free"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=22.91543,57.24951",
-      verify: true
+      verify: true,
+      gettingThere: [
+        "About 2 hrs from Muscat and 35 min past Nizwa on Route 21. Any car.",
+        "The castle is signposted off Route 21 just after Bahla, 15 min from Bahla Fort.",
+        "Park at the gate. Tickets are sold at the desk inside."
+      ],
+      whatYoullDo: [
+        "Go room by room and look up, the painted ceilings are the reason you came.",
+        "Find the Sun and Moon Room, where the imam held his meetings.",
+        "See the date store, the kitchen, the courtroom and the separate prisons for men and women.",
+        "Finish on the roof for the view over the palm groves."
+      ],
+      tips: [
+        "Do Bahla Fort and Jabrin on the same day, they are 15 min apart.",
+        "Ask at the desk for the audio guide."
+      ]
     },
     {
-      id: "nakhal-fort", held: true, cat: "experiences", free: false, type: "Fort",
+      id: "nakhal-fort", cat: "experiences", free: false, type: "Fort",
       name: "Nakhal Fort & the hot springs",
       tagline: "A fort wrapped around a rock, with a hot spring in the palms below.",
       blurb: "Under an hour from Muscat: a fort built straight onto a boulder outcrop with the Hajar wall behind it, and Ain A'Thawwarah hot spring flowing through the date plantation below. The classic half-day escape from the capital, and the gateway to the whole Rustaq loop.",
@@ -3812,17 +3955,32 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
         "Best for": "Fort + spring in one easy stop",
         "Time needed": "1.5–2 hrs",
         "Vehicle": "Any car",
+        "Hours": "Daily 8am–10pm",
         "Entry": "Small fee",
         "Loop": "Start of the Rustaq loop (Nakhal → Rustaq → Al Hazm)"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=23.39514,57.8291",
-      verify: true
+      verify: true,
+      gettingThere: [
+        "About an hour from Muscat from the Seeb side: the expressway to Barka, then Route 13 inland to Nakhal.",
+        "The fort sits on its rock above the town, you see it before you reach it. Park at the foot. Any car.",
+        "The hot spring, Ain A'Thawwarah, is a few minutes further up the same road, through the date palms."
+      ],
+      whatYoullDo: [
+        "Climb the fort. It wraps around a rock outcrop, so every level has a different shape.",
+        "From the towers: palm groves below you, the Hajar wall behind.",
+        "Then drive up to Ain A'Thawwarah and put your feet in the warm stream under the palms."
+      ],
+      tips: [
+        "Go early, the towers have no shade.",
+        "Ain Al Kasfah hot springs in Rustaq are about 40 min further along the same road."
+      ]
     },
     {
-      id: "rustaq-fort", held: true, cat: "experiences", free: false, type: "Fort",
-      name: "Rustaq Fort & Ain Al Kasfah",
-      tagline: "The old capital's fortress, and Oman's hottest spring.",
-      blurb: "Rustaq was once the capital, and its four-towered fort shows it. Down the road, Ain Al Kasfah runs at about 45°C year-round, locals swear by the water. The middle stop of the Nakhal → Rustaq → Al Hazm castle loop.",
+      id: "rustaq-fort", cat: "experiences", free: false, type: "Fort",
+      name: "Rustaq Fort",
+      tagline: "The old capital's fortress. Closed inside for restoration until late 2027.",
+      blurb: "Rustaq was once the capital, and its four-towered fort shows it. The inside is closed while the ministry restores it, with the work due to finish in November 2027, so for now you see it from outside. The middle stop of the Nakhal → Rustaq → Al Hazm castle loop, a few minutes from Ain Al Kasfah hot spring.",
       img: "assets/experiences/rustaq-fort.jpg",
       imgCredit: "Photo: Davide Mauro · CC BY-SA 4.0 · Wikimedia Commons",
       gallery: [
@@ -3835,18 +3993,31 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       tags: ["culture","photography"],
       guide: "",
       bring: {
-        essential: ["A few rial for entry"],
+        essential: ["Sun hat, you are outside the whole time"],
         optional: ["Modest dress for the spring, it's a local bathing spot"]
       },
       stats: {
-        "Best for": "History + the hot spring",
-        "Time needed": "1.5–2 hrs",
+        "Status": "Closed inside for restoration until Nov 2027",
+        "Best for": "A look at the old capital's fort, plus the hot spring",
+        "Time needed": "A short stop, outside only",
         "Vehicle": "Any car",
-        "Entry": "Small fee",
+        "Entry": "No entry for now",
         "Loop": "Middle of the Rustaq loop"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=23.3906,57.4249",
-      verify: true
+      verify: true,
+      gettingThere: [
+        "About 1h15 from Muscat from the Seeb side, or 40 min on from Nakhal along Route 13.",
+        "The fort is in the centre of town. Park outside the walls. Any car."
+      ],
+      whatYoullDo: [
+        "Walk around the outside: the walls and the four towers.",
+        "Then drive a few minutes to Ain Al Kasfah hot spring, it has its own page in this guide."
+      ],
+      tips: [
+        "Don't drive out here for the fort alone while it is closed. Add it to a Nakhal or Ain Al Kasfah day.",
+        "Check for news of the reopening before you plan a visit inside."
+      ]
     },
     {
       id: "al-hazm-castle", held: true, cat: "experiences", free: false, type: "Fort",
@@ -4071,12 +4242,17 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       verify: true
     },
     {
-      id: "sugar-dunes", held: true, cat: "experiences", free: false, type: "Camping",
+      id: "sugar-dunes", cat: "experiences", free: false, type: "Camping",
       name: "The Sugar Dunes (Al Khaluf)",
       tagline: "Dunes so white they look like snow, falling straight into a turquoise sea.",
-      blurb: "Four hours south of the tourist trail: white gypsum dunes meeting an empty turquoise coast, flamingos in the lagoons, nobody for kilometres. The camp in this guide that needs the most planning.",
-      img: "",
-      region: "sharqiyah", coords: [20.68, 58.05],
+      blurb: "About five hours south of Muscat: white dunes meeting an empty turquoise coast, flamingos in the lagoons, nobody for kilometres. The camp in this guide that needs the most planning.",
+      img: "assets/experiences/sugar-dunes.jpg",
+      imgCredit: "Photo: isee.360 · CC BY · YouTube",
+      gallery: [
+        { src: "assets/experiences/sugar-dunes-2.jpg", credit: "Photo: isee.360 · CC BY · YouTube" },
+        { src: "assets/experiences/sugar-dunes-3.jpg", credit: "Photo: isee.360 · CC BY · YouTube" }
+      ],
+      region: "sharqiyah", coords: [20.39582, 57.94338],
       hours: 4, fitness: 2, needs4x4: true, swim: true, kidOk: false,
       months: [10,11,12,1,2,3],
       overnight: true,
@@ -4095,7 +4271,22 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
         "Entry": "Free"
       },
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Sugar+Dunes+Al+Khaluf+Oman",
-      verify: true
+      verify: true,
+      gettingThere: [
+        "About 5 hrs from Muscat, roughly 415 km. Go via Sinaw and take Route 32 toward Duqm.",
+        "Turn off at the sign for Al Khaluf. Any car reaches the fishing village on tarmac.",
+        "Fill the tank and buy water and food before you leave the village. There is nothing after it.",
+        "From the village a sand track runs south-west along the beach to the dunes. 4×4 only."
+      ],
+      whatYoullDo: [
+        "Drive the beach track with the sea on one side and white dunes on the other.",
+        "Pick a spot between the dunes and the beach and set up camp. There are no organised camps here.",
+        "Climb a dune for sunset, then swim in an empty sea in the morning."
+      ],
+      tips: [
+        "Go with a second car. If you get stuck, help is hours away.",
+        "The tracks into the dunes move with the wind. Stay on the main beach track unless you know sand driving."
+      ]
     },
 
     /* ═══════════════════════════════════════════════════════════ MOUNTAINS
