@@ -4232,8 +4232,8 @@ textarea.tr-in{resize:vertical;min-height:62px}
 /* The tokens. Everything on the site reads its page colour, its shadow and its
    text sizes from here, so changing one line changes it everywhere. */
 :root{
-  /* page: white, with one neutral grey for quiet surfaces and one line colour */
-  --sand:#fff;
+  /* page: beige (his colour, 2 Dec 2026), one neutral grey for quiet surfaces and one line colour */
+  --sand:#f5efe6;
   --sand-2:#f6f6f6;
   --line:#e8e8e8;
 
@@ -4242,8 +4242,8 @@ textarea.tr-in{resize:vertical;min-height:62px}
   --shadow-lg:var(--shadow);
 
   /* the top bar and the logo */
-  --bar:#f1f3f3;
-  --bar-line:#dfe3e3;
+  --bar:#d0e0c6;       /* sage, top bar and phone tab bar (his colour, 2 Dec 2026) */
+  --bar-line:#bccfb1;
   --logo:#17a08c;
 
   /* THE text sizes: seven, each with one job. */
@@ -4257,7 +4257,7 @@ textarea.tr-in{resize:vertical;min-height:62px}
 }
 
 /* ---------------------------------------------------------------- page */
-body{background:#fff;background-image:none}
+body{background:var(--sand);background-image:none}
 
 /* ---------------------------------------------------------------- icons
    One set (js/icons.js): 24px grid, one stroke, the colour of the text. */
@@ -4335,7 +4335,7 @@ body{background:#fff;background-image:none}
     background:var(--bar);border-top:1px solid var(--bar-line);box-shadow:none;
     padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
   }
-  .tab{color:#6a6a6a;font-weight:600;gap:3px}
+  .tab{color:#4a5448;font-weight:600;gap:3px}
   .tab[aria-selected="true"]{background:transparent;color:var(--water);box-shadow:none}
   .tab .t-icon svg{width:24px;height:24px}
   .tab-soon{background:var(--sand-2);color:var(--muted)}
