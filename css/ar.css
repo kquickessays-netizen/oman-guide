@@ -12,6 +12,9 @@
    Keep them reading as on the English site (‹ on the left goes back, › on the right goes forward). */
 .gal-arw { direction: ltr; unicode-bidi: isolate; }
 
+/* the "filter →" hint on Explore's group headings is drawn by the stylesheet, out of js/ar.js's reach */
+.group-head::after { content: "فلتر ←"; }
+
 /* typed addresses, emails and phone numbers read left-to-right */
 input[type="email"], input[type="tel"], input[type="url"] { direction: ltr; text-align: right; }
 

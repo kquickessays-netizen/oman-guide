@@ -4534,7 +4534,17 @@ window.OMAN_AR = {
     "Your fixed trip back on WhatsApp": "توصلك خطتك بعد التصليح على واتساب",
     "Paste anything: a list of places, a plan from a blog or ChatGPT, your own notes": "الصق أي شي: قائمة أماكن، أو خطة من مدونة أو من شات جي بي تي (ChatGPT)، أو ملاحظاتك",
     "Infants, older travellers, big families: tell Hussain in the notes": "رضع، أو كبار سن، أو عوايل كبيرة: قل لحسين في الملاحظات",
-    "Want it built from scratch instead? Pick Plan my trip": "تريد خطة من الصفر بدالها؟ اختار خطط لي رحلتي"
+    "Want it built from scratch instead? Pick Plan my trip": "تريد خطة من الصفر بدالها؟ اختار خطط لي رحلتي",
+    "Before you scroll on": "قبل لا تكمل",
+    "You've read a few of these, so here's the one thing I'll offer. Every place in the guide is free. If you'd rather not piece the trip together yourself, I'll plan it for you.": "قريت عن كم مكان، فعندي لك عرض واحد بس. كل الأماكن في الدليل ببلاش. وإذا ما تريد ترتب الرحلة بنفسك، أنا أخططها لك.",
+    "Want me to plan your trip?": "تريدني أخطط رحلتك؟",
+    "A 30-minute call, then a written plan: the order, the drives, where to sleep, what to book and who to book with.": "مكالمة 30 دقيقة، وبعدها خطة مكتوبة: الترتيب، والمشاوير، ووين تبات، وإيش تحجز، ومع مين تحجز.",
+    "Keep exploring →": "كمل استكشاف ←",
+    "A 30-minute call and a written plan, from a licensed guide": "مكالمة 30 دقيقة وخطة مكتوبة، من مرشد مرخّص",
+    "Hide this": "إخفاء",
+    "A newer version of the guide is ready.": "فيه نسخة أحدث من الدليل جاهزة.",
+    "Update": "تحديث",
+    "Filter": "فلتر"
   }
 };
 
