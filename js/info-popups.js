@@ -103,3 +103,44 @@
     }, 50);
   }
 })();
+
+/* TRIP ADDRESSES (2 Dec 2026)
+   Every Experience card (the Experiences tab, and the trip chips on places) has its own page,
+   /experiences/<id>.html and /ar/experiences/<id>.html (tools/build_trip_pages.py), which opens
+   the app with that card showing. Opening a card puts that address in the bar, so a copied or
+   shared link opens the same card. Back, or closing the card, takes the address off again, the
+   same as the Info pop-ups above. app.js opens and closes the cards; this only watches them. */
+(function () {
+  var AR = location.pathname.indexOf('/ar/') === 0, IDS = {};
+  ((window.OMAN_DATA || {}).trips || []).forEach(function (t) { IDS[t.id] = 1; });
+  var asked = window.__tripPage || null, shown = null;
+  // the card a tap asked for (the "Anything else?" card carries no id inside it)
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-trip]');
+    if (c && !c.closest('.tr-pop')) asked = c.getAttribute('data-trip');
+  }, true);
+  function idOf(pop) {
+    var x = pop.querySelector('[data-trip],[data-tid]');
+    return (x && (x.getAttribute('data-trip') || x.getAttribute('data-tid'))) || asked;
+  }
+  function ours() { return history.state && history.state.trip; }
+  new MutationObserver(function () {
+    var pop = document.querySelector('.tr-pop');
+    if (pop && !pop.__addr) {                                    // a card has just opened
+      pop.__addr = 1;
+      var id = idOf(pop); asked = null;
+      if (!id || !IDS[id]) return;
+      var u = (AR ? '/ar' : '') + '/experiences/' + id + '.html' + location.hash;
+      try { if (ours()) history.replaceState({ trip: id }, '', u); else history.pushState({ trip: id }, '', u); } catch (e) {}
+      shown = id;
+    } else if (!pop && shown) {                                  // the card has closed (X, swipe, Esc, background)
+      shown = null;
+      if (ours()) history.back();
+    }
+  }).observe(document.body, { childList: true });
+  addEventListener('popstate', function () {
+    var pop = document.querySelector('.tr-pop');
+    if (pop && shown && !ours()) { shown = null; if (pop.__close) pop.__close(); }       // Back closes the card
+    else if (!pop && ours()) history.replaceState(null, '', location.hash || '#/plan');  // back onto a closed card's address
+  });
+})();

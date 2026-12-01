@@ -100,6 +100,7 @@
   if (document.documentElement.lang === "ar") return;
   function arHref() {                                    /* the Arabic twin of the page you are on */
     var h = location.hash || "", p = location.pathname, m;
+    if ((m = /^\/experiences\/([\w-]*(?:\.html)?)$/.exec(p))) return "/ar/experiences/" + m[1];   /* an open Experience card */
     if ((m = /^\/s\/([\w-]+)\.html$/.exec(p)) || (m = /^#\/s\/([\w-]+)/.exec(h))) return "/ar/s/" + m[1] + ".html";
     if ((m = /^\/(info|places)\/([\w-]*(?:\.html)?)$/.exec(p))) return "/ar/" + m[1] + "/" + m[2];
     return "/ar/" + h;

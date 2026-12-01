@@ -256,7 +256,9 @@
 
   /* The way back to English: same place, same tab. */
   function enHref() {                                    /* the English twin of the page you are on */
-    var h = location.hash || "", m = /^#\/s\/([\w-]+)/.exec(h);
+    var h = location.hash || "", e = /^\/ar(\/experiences\/[\w-]*(?:\.html)?)$/.exec(location.pathname);
+    if (e) return e[1];                                  /* an open Experience card */
+    var m = /^#\/s\/([\w-]+)/.exec(h);
     if (m) return "/s/" + m[1] + ".html" + h;
     var q = /^\/ar(\/(?:s|info|places)\/[\w-]*(?:\.html)?)$/.exec(location.pathname);
     return (q ? q[1] : "/") + h;

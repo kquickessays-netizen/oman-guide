@@ -4527,7 +4527,14 @@ window.OMAN_AR = {
     "List": "القائمة",
     "Unlocked": "مفتوحة",
     "Unlocked, enjoy 🇴🇲": "انفتحت، استمتع 🇴🇲",
-    "⭐ Experiences": "⭐ تجارب"
+    "⭐ Experiences": "⭐ تجارب",
+    "Hussain reads your whole trip, day by day": "حسين يقرأ خطتك كلها، يوم بيوم",
+    "He fixes the order, the drives and the timing": "يصلح الترتيب، والمشاوير، والأوقات",
+    "He tells you what to skip and what to add": "يقول لك إيش تشيل وإيش تضيف",
+    "Your fixed trip back on WhatsApp": "توصلك خطتك بعد التصليح على واتساب",
+    "Paste anything: a list of places, a plan from a blog or ChatGPT, your own notes": "الصق أي شي: قائمة أماكن، أو خطة من مدونة أو من شات جي بي تي (ChatGPT)، أو ملاحظاتك",
+    "Infants, older travellers, big families: tell Hussain in the notes": "رضع، أو كبار سن، أو عوايل كبيرة: قل لحسين في الملاحظات",
+    "Want it built from scratch instead? Pick Plan my trip": "تريد خطة من الصفر بدالها؟ اختار خطط لي رحلتي"
   }
 };
 
