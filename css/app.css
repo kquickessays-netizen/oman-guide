@@ -4441,3 +4441,8 @@ body{background:#fff;background-image:none}
   .lk-cats .fchip .fchip-n{display:none}
 }
 /* ==== LOOK v1 END ==== */
+
+/* "What's new" history on the Info tab: hidden on both sites (1 Dec 2026, his call: not needed). The text stays in the data. */
+.about-changelog{display:none!important}
+/* "Build your own trip" planner (Beta) on the Book page: hidden on both sites (1 Dec 2026, his call). The code stays. */
+.planner-fold{display:none!important}

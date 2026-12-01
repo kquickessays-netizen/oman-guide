@@ -93,3 +93,37 @@
 
   window.ExLook = { arrange: arrange };
 })();
+
+/* ── "العربية" button (1 Dec 2026): on every English page, next to Sign in, to the same page in Arabic.
+      The Arabic pages make their own "English" button (js/ar.js), so this does nothing there. ── */
+(function () {
+  if (document.documentElement.lang === "ar") return;
+  function arHref() {                                    /* the Arabic twin of the page you are on */
+    var h = location.hash || "", p = location.pathname, m;
+    if ((m = /^\/s\/([\w-]+)\.html$/.exec(p)) || (m = /^#\/s\/([\w-]+)/.exec(h))) return "/ar/s/" + m[1] + ".html";
+    if ((m = /^\/(info|places)\/([\w-]*(?:\.html)?)$/.exec(p))) return "/ar/" + m[1] + "/" + m[2];
+    return "/ar/" + h;
+  }
+  function add() {
+    var box = document.querySelector(".topbar-actions");
+    if (!box || box.querySelector(".lang-pill")) return !!box;
+    var a = document.createElement("a");
+    a.className = "pill pill-ghost lang-pill"; a.lang = "ar"; a.dir = "rtl"; a.textContent = "العربية"; a.href = arHref();
+    a.style.textDecoration = "none";
+    a.addEventListener("click", function () {
+      a.href = arHref();
+      try { localStorage.setItem("oman_lang", "ar"); } catch (e) {}
+      try { window.Analytics && Analytics.track("lang_switch", { to: "ar" }); } catch (e) {}
+    });
+    box.insertBefore(a, box.firstChild);
+    addEventListener("hashchange", function () { a.href = arHref(); });
+    return true;
+  }
+  /* narrow phones: a slimmer button so "Exploring Oman" still fits in full */
+  var st = document.createElement("style");
+  st.textContent = "@media(max-width:420px){.topbar-actions .lang-pill{padding-left:8px!important;padding-right:8px!important;font-size:12.5px}}"
+    + "@media(max-width:400px){.topbar-actions{gap:5px!important}.topbar-actions .pill{padding-left:9px!important;padding-right:9px!important}}";
+  document.head.appendChild(st);
+  function start() { if (!add()) { var n = 0, t = setInterval(function () { if (add() || ++n > 40) clearInterval(t); }, 250); } }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();

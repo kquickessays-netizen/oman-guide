@@ -36,7 +36,8 @@
   function slug(t) {
     return String(t).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
-  function title(xp) { var s = xp.querySelector('strong'); return s ? s.textContent.trim() : ''; }
+  /* the Arabic site swaps the title's words; js/ar.js keeps the English in data-en so the address stays the same */
+  function title(xp) { var s = xp.querySelector('strong'); return s ? (s.getAttribute('data-en') || s.textContent).trim() : ''; }
   function boxOf(row) { return row.closest('.isec').querySelector('.xp'); }
 
   function show(row, push) {
@@ -47,7 +48,7 @@
     panel.hidden = false; bd.hidden = false; panel.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     open = { row: row, slug: slug(title(xp)) };
-    if (push) history.pushState({ ipop: open.slug }, '', '/info/' + open.slug + '.html' + location.hash);
+    if (push) history.pushState({ ipop: open.slug }, '', (location.pathname.indexOf('/ar/') === 0 ? '/ar' : '') + '/info/' + open.slug + '.html' + location.hash);
   }
   function collapse() {  // put the app's own state back (its item is closed again)
     if (open && open.row.classList.contains('on')) { busy = true; open.row.click(); busy = false; }
@@ -90,7 +91,7 @@
   });
 
   // Landing on /info/<slug>.html: wait for the Info tab, then open that item.
-  var m = /^\/info\/([a-z0-9-]+)\.html$/.exec(location.pathname);
+  var m = /^(?:\/ar)?\/info\/([a-z0-9-]+)\.html$/.exec(location.pathname);  // the Arabic twins live at /ar/info/
   if (m) {
     var tries = 0, t = setInterval(function () {
       if (document.querySelector('#view .isec [data-xi]') || ++tries > 100) {

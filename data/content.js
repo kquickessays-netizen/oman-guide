@@ -458,11 +458,11 @@ window.OMAN_DATA = {
 
       { date: "August 2026", items: [
         "🔓 Everything reviewed so far is OPEN: Daymaniyat, Wahiba Sands, Ras Al Jinz, Snake Gorge, Wadi Mibam and more are out of 'coming soon'. Only the places I haven't finished verifying still wear the lock.",
-        "📝 Full content review, pass one: 56 places checked line-by-line against my review sheet — wording tightened, facts corrected (Wadi Hawer is 2WD to the start), and locks set right.",
+        "📝 Full content review, pass one: 56 places checked line-by-line against my review sheet: wording tightened, facts corrected (Wadi Hawer is 2WD to the start), and locks set right.",
         "⭐ Reviews are live: rate a spot and your words appear on its page right away, with your name. Posting needs a (free) account, and I can take anything down that doesn't belong.",
-        "👤 Your account page now shows your explorer rank with progress to the next one, and your saved and been-there places — tap any of them to jump straight to its sheet.",
+        "👤 Your account page now shows your explorer rank with progress to the next one, and your saved and been-there places, tap any of them to jump straight to its sheet.",
         "👤 Accounts: sign in (Google, email, or a magic link) and your ♥ saves, ✓ been-theres and reviews follow you onto any phone. The guide works exactly the same without one.",
-        "🎬 The reels audit: every place I've filmed is in the guide with its reel attached — Sidab's coves, Qantab's ten beaches, the Sifah shark shallows, Matrah Fort, Ain Al Kasfah, Hijrat Al Sheikh, Batch, Rozna.",
+        "🎬 The reels audit: every place I've filmed is in the guide with its reel attached: Sidab's coves, Qantab's ten beaches, the Sifah shark shallows, Matrah Fort, Ain Al Kasfah, Hijrat Al Sheikh, Batch, Rozna.",
         "🌌 Seasonal experiences get their own entries: bioluminescence, rose season, whale-shark summer.",
         "🗓️ New one-day plan: The Perfect Wadi Shab Day, with real costs.",
         "🗺️ The country got bigger: Musandam properly (Khasab, Bukha, Khor Najd), Sur and its dhow yard, Masirah, Bar Al Hikman, the pink lakes and the Empty Quarter.",
@@ -642,7 +642,7 @@ window.OMAN_DATA = {
         "Any other month: empty beaches and the frankincense coast, warm and quiet."
       ] },
 
-    { id: "plan", label: "Book & plan", icon: "🗺️", blurb: "Build your own trip, or follow one of mine.", special: "planner",
+    { id: "plan", label: "Experiences", icon: "🗺️", blurb: "Build your own trip, or follow one of mine.", special: "planner",
       intro: [
         "Answer five questions and the planner routes a trip around you, days, pace, interests, fitness, vehicle, heat.",
         "Or scroll down for the hand-built routes: 3 days, 5 days, 7 days."
@@ -812,8 +812,8 @@ window.OMAN_DATA = {
     {
       id: "wadi-mibam", cat: "wadis", free: false, type: "Wadi",
       name: "Wadi Mibam",
-      tagline: "The most beautiful wadi in Oman — the top of the Wadi Tiwi valley.",
-      blurb: "The crown of the Wadi Tiwi valley, up at Mibam village: fifteen minutes down from the parking to the first waterfall, then two or three pools you swim between. The last stretch of track is 4×4 only. The lower valley — the drive itself — is Wadi Tiwi's own entry.",
+      tagline: "The most beautiful wadi in Oman, the top of the Wadi Tiwi valley.",
+      blurb: "The crown of the Wadi Tiwi valley, up at Mibam village: fifteen minutes down from the parking to the first waterfall, then two or three pools you swim between. The last stretch of track is 4×4 only. The lower valley, the drive itself, is Wadi Tiwi's own entry.",
       img: "assets/wadis/wadi-mibam.jpg",
       imgCredit: "Photo: Dr. Thomas Liptak · CC BY-SA 4.0 · Wikimedia Commons",
       gallery: [
@@ -959,8 +959,8 @@ region: "muscat", coords: [23.0484375, 58.9775625],
     {
       id: "wadi-tiwi", held: true, cat: "wadis", top: true, free: false, type: "Wadi",
       name: "Wadi Tiwi",
-      tagline: "Wadi Shab's quieter neighbour — the wadi you drive into.",
-      blurb: "Right next to Wadi Shab but with a fraction of the crowds — and this one you experience from the car: a narrow village road winds deeper in past terraced date plantations, blue pools and hamlets clinging to the cliffs. Stop and swim wherever looks good. The pools at the very top of this same valley are Wadi Mibam — they have their own entry.",
+      tagline: "Wadi Shab's quieter neighbour: the wadi you drive into.",
+      blurb: "Right next to Wadi Shab but with a fraction of the crowds, and this one you experience from the car: a narrow village road winds deeper in past terraced date plantations, blue pools and hamlets clinging to the cliffs. Stop and swim wherever looks good. The pools at the very top of this same valley are Wadi Mibam, and they have their own entry.",
       img: "assets/wadis/wadi-tiwi.jpg",
       imgCredit: "Photo: Andries Oudshoorn · CC BY-SA 2.0 · Wikimedia Commons",
       gallery: [
@@ -1596,7 +1596,7 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
       id: "al-bustan-beach", cat: "beaches", free: false, type: "Beach",
       name: "Al Bustan Beach",
       tagline: "A mountain-framed bay ten minutes past Old Muscat.",
-      blurb: "A quiet arc of sand backed by dark rock, far calmer than its distance from town suggests. And on the right dark winter night, the shallows here glow — one of the bays where bioluminescence shows up around winter, Nov–Feb. It highly depends on the waves, the plankton, the wind, and a moonless night.",
+      blurb: "A quiet arc of sand backed by dark rock, far calmer than its distance from town suggests. And on the right dark winter night, the shallows here glow, one of the bays where bioluminescence shows up around winter, Nov–Feb. It highly depends on the waves, the plankton, the wind, and a moonless night.",
       img: "assets/beaches/al-bustan-beach.jpg",
       imgCredit: "Photo: Juozas Šalna · CC BY 2.0 · Wikimedia Commons",
       gallery: [
@@ -1708,7 +1708,7 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
         "Best for": "Boat-hop beach day",
         "Time needed": "2–4 hrs",
         "Swim": "Yes",
-        "Boats": "Several operators on the beach — prices vary by season, group size and per-person vs whole-boat. Agree before boarding",
+        "Boats": "Several operators on the beach. Prices vary by season, group size and per-person vs whole-boat. Agree before boarding",
         "On offer": "Beach drop-off & pick-up · sunset tour · dolphin watching · banana boat · jet ski",
         "Vehicle": "Any car to Qantab",
         "Entry": "Beach free, boat is the cost"
@@ -1720,10 +1720,10 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
       gettingThere: [
         "Drive to Qantab village, 20–25 min from central Muscat.",
         "Walk onto the main beach, the fishermen with boats are right there.",
-        "Prices swing with the season and whether you pay per person or per boat — always agree the price and pickup time before you get in. For a trusted contact, DM @hussain_explores and I'll connect you to the captain I use."
+        "Prices swing with the season and whether you pay per person or per boat, so always agree the price and pickup time before you get in. For a trusted contact, DM @hussain_explores and I'll connect you to the captain I use."
       ],
       whatYoullDo: [
-        "Pick your ride: a simple beach drop, the sunset tour, dolphin watching, or the toys — banana boat and jet skis run from the same beach.",
+        "Pick your ride: a simple beach drop, the sunset tour, dolphin watching, or the toys: banana boat and jet skis run from the same beach.",
         "Get dropped with your kit, swim and snorkel until pickup.",
         "Or take the full ride along the cliffs and count the beaches, I got to ten."
       ],
@@ -1737,8 +1737,8 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
     {
       id: "sifah-hidden-beach", cat: "beaches", free: true, type: "Swim spot",
       name: "Sifah Beach",
-      tagline: "The easy wild beach an hour from town — with a famous surprise in the shallows.",
-      blurb: "The beach at Al Sifah: long sand, clear water, mountains behind, an hour from Muscat. And some days, baby reef sharks cruise the shallows at your feet — harmless, skittish and completely mesmerising (yes, the reel was filmed here).",
+      tagline: "The easy wild beach an hour from town, with a famous surprise in the shallows.",
+      blurb: "The beach at Al Sifah: long sand, clear water, mountains behind, an hour from Muscat. And some days, baby reef sharks cruise the shallows at your feet: harmless, skittish and completely mesmerising.",
       img: "assets/beaches/sifah-hidden-beach-3.jpg",
       imgCredit: "Photo: Ji-Elle · CC BY-SA 3.0 · Wikimedia Commons",
       region: "muscat", coords: [23.4204, 58.7869], // Sifah Beach pin confirmed by Hussain
@@ -1755,7 +1755,7 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
         "Best for": "Reef-shark shallows",
         "Time needed": "Half day with the drive",
         "Swim": "Yes",
-        "Vehicle": "Any car to Sifah — the sandy stretch itself is 4×4 only",
+        "Vehicle": "Any car to Sifah, but the sandy stretch itself is 4×4 only",
         "Best season": "Oct–May",
         "Entry": "Free"
       },
@@ -1763,9 +1763,9 @@ region: "sharqiyah", coords: [22.5506112, 59.117958],
       insta: "https://www.instagram.com/hussain_explores/reel/DTFXV2sjKDG/", // "Would you swim here?" — 8.3K likes
       verify: false,
       gettingThere: [
-        "Head for Al Sifah, about an hour from Muscat on a good sealed road — any car.",
+        "Head for Al Sifah, about an hour from Muscat on a good sealed road, any car.",
         "⚠️ The final sandy stretch swallows 2WDs: without a 4×4, stop where the hard ground ends and walk the last part. With one, drop tyre pressure a little and carry on.",
-        "Walk the shore away from the busiest section and watch the shallows — that's where the small sharks patrol."
+        "Walk the shore away from the busiest section and watch the shallows: that's where the small sharks patrol."
       ],
       whatYoullDo: [
         "Wade in slowly and stand still, the small sharks come to you.",
@@ -1925,7 +1925,7 @@ region: "coast-east", coords: [22.9656264, 59.1881066],
     {
       id: "ras-al-jinz", cat: "beaches", top: true, free: false, type: "Wildlife",
       name: "Ras Al Jinz",
-      tagline: "One of the rarest turtle experiences globally — watch sea turtle species only found in Oman.",
+      tagline: "One of the rarest turtle experiences globally: watch sea turtle species only found in Oman.",
       blurb: "Oman's famous turtle nesting beach at the easternmost tip of Arabia. On a guided night or dawn visit you watch green turtles haul ashore to lay eggs, and hatchlings scramble for the sea.",
       img: "assets/beaches/ras-al-jinz.jpg",
       imgCredit: "Photo: F igy · CC BY 3.0 · Wikimedia Commons",
@@ -1966,7 +1966,7 @@ region: "coast-east", coords: [22.9656264, 59.1881066],
       id: "yiti-qantab", cat: "beaches", free: true, type: "Beach",
       name: "Yiti Beach",  // id kept as yiti-qantab so old links & plans still work
       tagline: "The easy bay 30–45 minutes from the city.",
-      blurb: "Calm, mountain-backed, 30–45 min east of Muscat. Any car, free, empty midweek — a quick swim or a sunset, not a whole day. Boat-run beaches: see Qantab Beaches. Hidden snorkel coves: see Sidab.",
+      blurb: "Calm, mountain-backed, 30–45 min east of Muscat. Any car, free, empty midweek: a quick swim or a sunset, not a whole day. Boat-run beaches: see Qantab Beaches. Hidden snorkel coves: see Sidab.",
 region: "muscat", coords: [23.5336219, 58.681134],
       hours: 3, fitness: 1, needs4x4: false, swim: true, kidOk: true,
       months: [1,2,3,4,5,6,7,8,9,10,11,12],
@@ -2280,7 +2280,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=26.18361,56.24726",
       verify: false,
       gettingThere: [
-        "Three ways in: a short flight from Muscat, the Shinas car ferry (runs ~4 days/week, car OMR 5.25 — schedules shift, confirm on nfc.mwasalat.om or tel. 1551), or the 6–7 hr drive through the UAE with your passport.",
+        "Three ways in: a short flight from Muscat, the Shinas car ferry (runs ~4 days/week, car OMR 5.25, schedules shift, confirm on nfc.mwasalat.om or tel. 1551), or the 6–7 hr drive through the UAE with your passport.",
         "The castle is in the middle of town, you can't miss it."
       ],
       whatYoullDo: [
@@ -2735,7 +2735,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=20.441,58.815",
       verify: false,
       gettingThere: [
-        "Drive to Shannah (~4.5 hrs), roll onto the vehicle ferry — daily sailings around 9am, noon, 3pm and 5pm, about an hour across. Book on nfc.mwasalat.om.",
+        "Drive to Shannah (~4.5 hrs), roll onto the vehicle ferry: daily sailings around 9am, noon, 3pm and 5pm, about an hour across. Book on nfc.mwasalat.om.",
         "Book the crossing ahead in season."
       ],
       whatYoullDo: [
@@ -2881,7 +2881,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
         "Best for": "Family adrenaline",
         "Time needed": "Half day",
         "Drive": "~1 hr from Muscat",
-        "Book": "wadidayqah.com — day pass OMR 20 adult / 12 child / 60 family; zip+ferrata+bridge combo OMR 19",
+        "Book": "wadidayqah.com: day pass OMR 20 adult / 12 child / 60 family; zip+ferrata+bridge combo OMR 19",
         "Hours": "8am–10pm (official)",
         "Vehicle": "Any car"
       },
@@ -2895,7 +2895,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
         "Kayak or pedal-boat the flat water after, the dam's entry in this guide covers the viewpoint."
       ],
       tips: [
-        "Book online first; summer-season operating pattern unconfirmed — check the site before the drive."
+        "Book online first; summer-season operating pattern unconfirmed, so check the site before the drive."
       ]
     },
     {
@@ -2917,7 +2917,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       stats: {
         "Best for": "The nerve test with the view",
         "Season": "Oct–Apr",
-        "Operator": "Wadi Adventure Oman (book.wadi-adventure.com) or Anantara\u2019s resort route — prices on enquiry",
+        "Operator": "Wadi Adventure Oman (book.wadi-adventure.com) or Anantara\u2019s resort route, prices on enquiry",
         "Requirements": "Age/height/fitness minimums apply",
         "Vehicle": "4×4 for the mountain checkpoint"
       },
@@ -2954,7 +2954,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
       stats: {
         "Best for": "The anniversary-level splurge",
         "Season": "~Oct–Mar, dawn flights",
-        "Operators": "Royal Balloon Oman / Bin Majid — roughly OMR 80 pp, residents less; season Oct–Apr",
+        "Operators": "Royal Balloon Oman / Bin Majid: roughly OMR 80 pp, residents less; season Oct–Apr",
         "Time needed": "3–4 hrs incl. transfers",
         "Base": "Wahiba edge camps"
       },
@@ -3113,7 +3113,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
         "Best for": "Sunset on the water",
         "Time needed": "2–3 hrs",
         "Departs": "Bandar Al Rowdha marina, 10 min past Mutrah",
-        "Book?": "Yes, ahead — several operators run from the marina; sunset slots sell out first",
+        "Book?": "Yes, ahead. Several operators run from the marina; sunset slots sell out first",
         "Vehicle": "Any car / taxi to the marina",
         "Kids": "Easy yes"
       },
@@ -3209,7 +3209,7 @@ region: "muscat", coords: [23.5336219, 58.681134],
         "The spring is signposted in town, park beside it."
       ],
       whatYoullDo: [
-        "Soak in genuinely hot spring water — the bath houses are open and usable (separate men's and women's sections), with improvement works still ongoing around the site.",
+        "Soak in genuinely hot spring water: the bath houses are open and usable (separate men's and women's sections), with improvement works still ongoing around the site.",
         "Watch the spring feed straight into the falaj system running off through the palms.",
         "Free fish spa included, the little fish in the channels have no boundaries."
       ],
@@ -4141,7 +4141,7 @@ region: "dakhiliyah", coords: [23.1404373,57.3075148],
       id: "royal-opera-house", cat: "experiences", top: true, free: true, type: "Landmark",
       name: "Royal Opera House Muscat",
       tagline: "Arabia's opera house, worth seeing even with no ticket.",
-      blurb: "Marble, teak and craftsmanship at a massive scale — pure beauty. Catch a performance if the season is on; otherwise the daytime tour and the arcades around it still justify the stop on any Muscat day.",
+      blurb: "Marble, teak and craftsmanship at a massive scale, pure beauty. Catch a performance if the season is on; otherwise the daytime tour and the arcades around it still justify the stop on any Muscat day.",
       img: "assets/experiences/royal-opera-house.jpg",
       imgCredit: "Photo: Taha Al-Hayali · CC BY-SA 4.0 · Wikimedia Commons",
       gallery: [
@@ -4334,7 +4334,7 @@ region: "rustaq", coords: [23.14337, 57.73537],
         "Look for the falaj channels, apricot, pomegranate and grape on the way up.",
         "Stop at the viewpoint platform at the top. The whole valley is under you.",
         "Come down slowly and let the village do its thing.",
-        "Blossom season (late Feb–Mar): go early, on a weekday. It's Oman's worst-kept secret."
+        "Blossom season (late Feb–Mar): go early, on a weekday."
       ],
       tips: [
         "Late February to mid-March for the blossoms, confirm timing on Instagram before you drive, the window is short.",
@@ -6152,7 +6152,7 @@ region: "muscat", coords: [23.5996602, 58.2488221],
             { t: "08:00", icon: "🚗", title: "Leave Muscat", note: "Route 17 east, the scenic coast road. Fuel for the whole loop is about OMR 10." },
             { t: "10:00", icon: "🏞️", title: "Wadi Shab", note: "Boat across, hike the canyon 45–60 min, swim the last stretch into the waterfall cave. Give it 3 hours, it is the reason you came.", omr: "3.0", spot: "wadi-shab", hl: true , drive: "~2h"},
             { t: "13:05", icon: "🌊", title: "Pebble Beach, Tiwi", note: "3 minutes down the road. Flat smooth stones, shade at the back, and the swim that resets you after the wadi.", spot: "pebble-beach-tiwi", opt: true, drive: "3 min", group: "Tiwi", groupNote: "park once, the cave is along the same beach"},
-            { t: "13:25", icon: "🤿", title: "The Romantic Cave", note: "Right beside the beach, and only worth it when the sea is flat calm — the entrance takes a swell badly. Skip it without guilt on a rough day; the plan works without it.", spot: "romantic-cave-tiwi", opt: true, group: "Tiwi" },
+            { t: "13:25", icon: "🤿", title: "The Romantic Cave", note: "Right beside the beach, and only worth it when the sea is flat calm, because the entrance takes a swell badly. Skip it without guilt on a rough day; the plan works without it.", spot: "romantic-cave-tiwi", opt: true, group: "Tiwi" },
             { t: "13:50", icon: "🍽️", title: "Lunch at Najmat Sur", note: "On the coast road toward Bimmah. Local lunch 1.8, tea 0.3.", omr: "2.1", spot: "food-najmat-sur", drive: "3 min" },
             { t: "15:00", icon: "💧", title: "Bimmah Sinkhole", note: "Swim the sinkhole, walk the park, wind down. An hour or two.", spot: "bimmah-sinkhole", drive: "25 min" },
             { t: "17:00", icon: "🌇", title: "Drive home", note: "Back in Muscat around 19:00." , drive: "~1h45" }
@@ -6179,7 +6179,7 @@ region: "muscat", coords: [23.5996602, 58.2488221],
       id: "muscat-1day", cat: "itineraries", free: false,   // paid since 24 Sep; comes with any purchase
       name: "The Muscat Day",
       tagline: "Grand Mosque at 9, the opera house, Mutrah fish market, souq and fort, the palace at golden hour. Any car.",
-      blurb: "Mosque at nine while it is still calm, the opera house, then Mutrah for the whole afternoon \u2014 fish market, lunch, halwa, souq, fort \u2014 finishing at the palace when the light goes gold. The exact day from my reel, with the drive between each stop and what it costs. Any car does it, and most of the afternoon is on foot.",
+      blurb: "Mosque at nine while it is still calm, the opera house, then Mutrah for the whole afternoon (fish market, lunch, halwa, souq, fort), finishing at the palace when the light goes gold. The exact day from my reel, with the drive between each stop and what it costs. Any car does it, and most of the afternoon is on foot.",
       img: "assets/experiences/grand-mosque.jpg",
       imgCredit: "Photo: Francesco Bini \u00b7 CC BY-SA 4.0 \u00b7 Wikimedia Commons",
       gallery: [
@@ -6193,13 +6193,13 @@ region: "muscat", coords: [23.5996602, 58.2488221],
       route: [
         { name: "Mosque \u2192 opera \u2192 Mutrah \u2192 palace", sub: "the capital, in the right order", chip: "\ud83d\udd4c", cost: "from OMR 12 pp", drive: "~1h",
           stops: [
-            { t: "09:00", icon: "\ud83d\udd4c", title: "Sultan Qaboos Grand Mosque", note: "Start here, before the heat and the coaches. Take your time \u2014 the detail is the whole point, and the calm at this hour is half of why it works. Visitor hours end at 11:00; shoulders and knees covered, and there is robe hire at the gate if you need it.", spot: "grand-mosque", hl: true , parkUrl: "https://maps.app.goo.gl/stWMq2nHEBwF5cGF9"},
-            { t: "10:30", icon: "\ud83c\udfad", title: "Royal Opera House", note: "Twenty minutes across town. Elegance on another level, and the guided tour is the only way to see inside \u2014 do it, it is worth the hour. Visits run Saturday to Thursday, 08:30\u201317:30, so this is a weekday plan; entry is 3 excluding tax.", spot: "royal-opera-house", omr: "3.0", hl: true , drive: "20 min"},
-            { t: "12:30", icon: "\ud83d\udc1f", title: "Mutrah fish market", coords: [23.6246406, 58.5618134], note: "Twenty-five minutes to the corniche. Aim for the free spots beside the fish market itself \u2014 they are the only free ones and they go early; everywhere else along the corniche is paid parking, by phone. The market is raw, local and completely unstaged, so walk through even if you buy nothing." , group: "Mutrah", groupNote: "park once, then all of it on foot", parkUrl: "https://maps.app.goo.gl/hDBzeYDV4mgbAB1D7", drive: "25 min"},
+            { t: "09:00", icon: "\ud83d\udd4c", title: "Sultan Qaboos Grand Mosque", note: "Start here, before the heat and the coaches. Take your time: the detail is the whole point, and the calm at this hour is half of why it works. Visitor hours end at 11:00; shoulders and knees covered, and there is robe hire at the gate if you need it.", spot: "grand-mosque", hl: true , parkUrl: "https://maps.app.goo.gl/stWMq2nHEBwF5cGF9"},
+            { t: "10:30", icon: "\ud83c\udfad", title: "Royal Opera House", note: "Twenty minutes across town. Elegance on another level, and the guided tour is the only way to see inside, so do it, it is worth the hour. Visits run Saturday to Thursday, 08:30\u201317:30, so this is a weekday plan; entry is 3 excluding tax.", spot: "royal-opera-house", omr: "3.0", hl: true , drive: "20 min"},
+            { t: "12:30", icon: "\ud83d\udc1f", title: "Mutrah fish market", coords: [23.6246406, 58.5618134], note: "Twenty-five minutes to the corniche. Aim for the free spots beside the fish market itself: they are the only free ones and they go early; everywhere else along the corniche is paid parking, by phone. The market is raw, local and completely unstaged, so walk through even if you buy nothing." , group: "Mutrah", groupNote: "park once, then all of it on foot", parkUrl: "https://maps.app.goo.gl/hDBzeYDV4mgbAB1D7", drive: "25 min"},
             { t: "13:15", icon: "\ud83c\udf7d\ufe0f", title: "Lunch at Bait Al Luban", note: "Traditional Omani food with the harbour in the window. Worth booking, it fills at lunch.", spot: "food-bait-al-luban", omr: "6.0" , group: "Mutrah"},
-            { t: "14:15", icon: "\u2615", title: "Halwa and kahwa on the corniche", note: "Walk the water, then stop for Omani halwa and coffee \u2014 you are handed both to try before anyone mentions buying.", spot: "food-halwa" , group: "Mutrah"},
+            { t: "14:15", icon: "\u2615", title: "Halwa and kahwa on the corniche", note: "Walk the water, then stop for Omani halwa and coffee: you are handed both to try before anyone mentions buying.", spot: "food-halwa" , group: "Mutrah"},
             { t: "14:45", icon: "\ud83c\udfee", title: "Mutrah Souq", note: "Go in without a plan and get lost. Frankincense, silver, textiles. Haggle gently, expect kahwa, and keep an eye on the time.", spot: "shop-mutrah-souq" , group: "Mutrah"},
-            { t: "15:30", icon: "\ud83c\udfef", title: "Matrah Fort", note: "Climb it. One of the best views in Muscat \u2014 the corniche end to end, the harbour, and the dhows from above. Entry is 3 excluding tax.", spot: "matrah-fort", omr: "3.0" , group: "Mutrah", tEnd: "16:00"},
+            { t: "15:30", icon: "\ud83c\udfef", title: "Matrah Fort", note: "Climb it. One of the best views in Muscat: the corniche end to end, the harbour, and the dhows from above. Entry is 3 excluding tax.", spot: "matrah-fort", omr: "3.0" , group: "Mutrah", tEnd: "16:00"},
             { t: "16:15", icon: "\ud83c\udff0", title: "Al Alam Palace", note: "A short drive round the headland to finish: the palace and the two Portuguese forts on the cliffs above it. Viewed from outside, and the reason it is last is the light.", spot: "old-muscat", hl: true, drive: "10 min" }
           ] }
       ],

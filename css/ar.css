@@ -1,0 +1,28 @@
+/* ar.css  Layout fixes for the Arabic site that the mirrored stylesheet (css/app.rtl.css) cannot know.
+   Hand-written; loaded only by /ar/ after app.rtl.css. */
+
+/* photo rows and the map scroll sideways and their code reads scrollLeft: keep them left-to-right */
+.gal-track, .tr-gal-row, .tr-lb-row, .po-row, .leaflet-container { direction: ltr; }
+
+/* the close X sits top right, exactly like the English site (his call, 1 Dec), not mirrored to the left */
+.sheet-close { left: auto !important; right: 14px !important; }
+@media (max-width: 759px) { .sheet > .sheet-close { margin: 10px 12px -50px auto !important; } }   /* phones: the sticky X, English margins */
+
+/* the photo arrows: Arabic text would flip the ‹ › characters, making "previous" look like "next".
+   Keep them reading as on the English site (‹ on the left goes back, › on the right goes forward). */
+.gal-arw { direction: ltr; unicode-bidi: isolate; }
+
+/* typed addresses, emails and phone numbers read left-to-right */
+input[type="email"], input[type="tel"], input[type="url"] { direction: ltr; text-align: right; }
+
+/* the way back to English */
+.lang-pill { font-family: "Outfit", -apple-system, "Segoe UI", sans-serif; text-decoration: none; }
+
+/* Arabic needs a little more line height than Latin */
+body { line-height: 1.6; }
+
+/* the brand name must not be cut by the English pill on a phone */
+.lang-pill { padding-left: 10px; padding-right: 10px; }
+.brand-text strong { white-space: nowrap; }
+@media (max-width: 400px) { #brandSub { display: none; } .lang-pill { font-size: var(--fs-label); }
+  .topbar-actions { gap: 5px !important; } .topbar-actions .pill { padding-left: 8px !important; padding-right: 8px !important; } }
