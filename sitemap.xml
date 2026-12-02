@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://exploresoman.com/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://exploresoman.com/places/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://exploresoman.com/p/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exploresoman.com/p/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/places/wadis.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/places/beaches.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/places/mountains.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -93,6 +93,8 @@
   <url><loc>https://exploresoman.com/p/shab-1day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://exploresoman.com/p/muscat-1day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://exploresoman.com/p/escape-3day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://exploresoman.com/p/classic-5day.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://exploresoman.com/p/loop-7day.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://exploresoman.com/info/a-physical-sim-at-the-airport.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://exploresoman.com/info/alcohol-in-public.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://exploresoman.com/info/card-in-the-cities-cash-in-the-mountains.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -245,7 +247,9 @@
   <url><loc>https://exploresoman.com/ar/places/shopping.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/ar/places/wadis.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/ar/p/escape-3day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://exploresoman.com/ar/p/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://exploresoman.com/ar/p/classic-5day.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://exploresoman.com/ar/p/loop-7day.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://exploresoman.com/ar/p/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://exploresoman.com/ar/p/muscat-1day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://exploresoman.com/ar/p/shab-1day.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://exploresoman.com/ar/experiences/anything.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

@@ -197,13 +197,13 @@ window.OMAN_DATA = {
        UI lock, same trade-off as plansLocked above: the routes ship in this
        file. Nothing in the app shows them without the grant.             */
     plansPaid: true,
-    paidPlans: ["classic-5day", "loop-7day"],
+    paidPlans: [],   // 2 Dec 2026: no paid routes; the 5 and 7-day open with sign-in (leadPlans)
     planPrices: { "classic-5day": 14.99, "loop-7day": 19.99 },
     /* offPlans (1 Nov 2026, Ali): routes taken off the site for now. app.js drops them
        from itineraries at boot, so no list, search, link or price shows them. Their
        content stays below; empty this list to bring them back (and restore
        /p/<id>.html + the sitemap lines from git, see tools/offers_off1.py). */
-    offPlans: ["classic-5day", "loop-7day"],
+    offPlans: [],    // 2 Dec 2026 (Ali): the 5 and 7-day are back, see tools/routes_back1.py
 
     /* ===== THE TWO PLANS BEHIND THE 30-SECOND FORM, 14 Oct 2026 ===========
        The Muscat Day and the 3-day Escape are FREE, but only after the
@@ -224,7 +224,12 @@ window.OMAN_DATA = {
        question means the app prints the next N months as chips in front
        of the listed options. `multi: true` allows more than one tap.
        `alt` on the contact field is the "No WhatsApp? Use email" switch. */
-    leadPlans: ["escape-3day", "muscat-1day"],
+    leadPlans: ["escape-3day", "muscat-1day", "classic-5day", "loop-7day"],  // 2 Dec 2026: all four open with sign-in
+    /* The sign-in pop-up a locked route opens (app.js reads meta.leadSignin, its own words are the fallback). */
+    leadSignin: {
+      title: "Sign in to open every route",
+      lead: "Free. The Muscat Day, the 3-Day Escape, the 5-Day Grand Tour and the 7-Day Full Oman open as soon as you're in, on any phone you sign in on."
+    },
     leadForm: {
       kicker: "",   // empty = no pill above the title
       title: "Both plans, free under 30 seconds.",

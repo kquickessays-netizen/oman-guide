@@ -754,7 +754,7 @@ window.Account = (() => {
           placeholder="${mode === "signup" ? "At least 8 characters" : "Your password"}"></div>
       ${mode === "signup"
         ? `<button class="acct-btn" id="acctUp">Create my account</button>
-           <p class="acct-hint">We'll email you a confirmation link — one tap and you're in.</p>
+           <p class="acct-hint">We'll email you a confirmation link. One tap and you're in.</p>
            <div class="acct-links"><span></span><a id="acctMagic">Or skip passwords: email me a sign-in link</a><span></span></div>`
         : `<button class="acct-btn" id="acctIn">Sign in</button>
            <div class="acct-links">
@@ -834,7 +834,7 @@ window.Account = (() => {
           // Supabase quietly succeeds for an address that already has an
           // account (no leaking who's registered) — same message either way.
           msg("ok", "📬 Almost done, " + esc(nameField().split(/\s+/)[0]) +
-            " — we've emailed <b>" + esc(email()) + "</b> a confirmation link. Tap it and you're in.");
+            ". We've emailed <b>" + esc(email()) + "</b> a confirmation link. Tap it and you're in.");
         });
     };
 
