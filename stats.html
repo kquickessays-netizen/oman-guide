@@ -509,7 +509,7 @@ td.num{color:var(--ink)}
       b.onclick = () => {
         if (b.dataset.copy != null) {
           navigator.clipboard.writeText(b.dataset.copy)
-            .then(() => toast("Tip copied — paste it into content.js"))
+            .then(() => toast(b.dataset.copymsg || "Tip copied — paste it into content.js"))
             .catch(() => toast("Could not reach the clipboard", true));
           return;
         }
@@ -2255,9 +2255,38 @@ td.num{color:var(--ink)}
 
     if (tab === "reviews") {
       const stars = n => n ? `<span class="stars">${"★".repeat(n)}${"☆".repeat(5 - n)}</span>` : "—";
+      /* TRIP REVIEWS (2 Dec 2026). Each trip has a private link,
+         exploresoman.com/review/<trip-id> (app/review/, built by
+         tools/build_review_pages.py). Hussain sends it on WhatsApp to people who
+         went. The row lands here with spot "trip:<id>", published = false and
+         the database's own created_at. Nothing shows on the site: the place pages
+         read spot_reviews by place id, never "trip:...". */
+      const TRIPS = ((window.OMAN_DATA && window.OMAN_DATA.trips) || []);
+      const tripRevs = c.reviews.filter(r => String(r.spot || "").indexOf("trip:") === 0);
+      const tripRows = TRIPS.map(t => {
+        const rs = tripRevs.filter(r => r.spot === "trip:" + t.id);
+        const rated = rs.filter(r => r.stars);
+        const avg = rated.length ? rated.reduce((a, r) => a + r.stars, 0) / rated.length : 0;
+        const last = rs.reduce((m, r) => (!m || new Date(r.created_at) > new Date(m) ? r.created_at : m), null);
+        return { t, n: rs.length, avg, last, live: rs.filter(r => r.published).length };
+      }).sort((a, b2) => b2.n - a.n || a.t.name.localeCompare(b2.t.name));
+      const tripName = id => (TRIPS.find(t => t.id === id) || { name: id }).name;
+      const tripLink = id => "https://exploresoman.com/review/" + id;
+      const tripTable = dataTable(tripRows, [
+        { h: "Trip", get: x => esc(x.t.name) },
+        { h: "Reviews", get: x => nf(x.n) },
+        { h: "Average", get: x => x.n ? `${stars(Math.round(x.avg))} ${x.avg.toFixed(1)}` : "—" },
+        { h: "Latest", get: x => x.last ? esc(fmtDate(x.last)) : "—" },
+        { h: "Live", get: x => x.n ? `${nf(x.live)} of ${nf(x.n)}` : "—" },
+        { h: "Link to send", get: x => `<button class="act go" data-copy="${esc(tripLink(x.t.id))}"
+            data-copymsg="Link copied, paste it into WhatsApp">Copy link</button>
+            <span style="font-size:12px;color:var(--ink-2)">${esc(tripLink(x.t.id).replace("https://", ""))}</span>` }
+      ]);
       const cols = [
         { h: "When", get: r => esc(fmtDate(r.created_at)), raw: r => r.created_at },
-        { h: "Place", get: r => esc(r.spot || "general"), raw: r => r.spot },
+        { h: "Place", get: r => String(r.spot || "").indexOf("trip:") === 0
+            ? `<span class="pill">trip</span> ${esc(tripName(r.spot.slice(5)))}`
+            : esc(r.spot || "general"), raw: r => r.spot },
         { h: "Stars", get: r => stars(r.stars), raw: r => r.stars },
         { h: "Verdict", get: r => r.verdict
             ? `<span class="pill ${r.verdict === "up" ? "up" : "down"}">${esc(r.verdict)}</span>` : "—",
@@ -2295,6 +2324,14 @@ td.num{color:var(--ink)}
         new Date(b2.created_at) - new Date(a.created_at));
 
       v.innerHTML = `
+        <h2 class="sec">Trip reviews — ${nf(tripRevs.length)}</h2>
+        <div class="note" style="border-left-color:var(--s2)">
+          Send a trip's link on WhatsApp to people who went. Their review lands here with
+          the date and time, <b>hidden</b>: nothing shows on the site. Counts follow the
+          date range above. <b>Publish</b> in the list below only marks a review as OK
+          to show; showing trip reviews on the trip cards is not built yet.
+        </div>
+        <div class="panel">${tripTable}</div>
         <h2 class="sec">Reviews — ${nf(c.reviews.length)}</h2>
         <div class="note" style="border-left-color:var(--s2)">
           <b>Reviews are live-first now.</b> Posting needs an account, and a posted
