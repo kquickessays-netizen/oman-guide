@@ -61,6 +61,17 @@
   .done p { margin: 0 0 18px; color: var(--muted); }
   .link { display: inline-block; color: var(--water); font-weight: 700; text-decoration: none; padding: 8px 4px; }
   .again { border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; margin-top: 6px; }
+  .opt { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .shot { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #efe8dd; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0;
+             background: rgba(27,35,32,.72); color: #fff; font: 600 17px/26px "Outfit", sans-serif; cursor: pointer; }
+  .addph { aspect-ratio: 1; border: 1.5px dashed #cfc5b5; border-radius: 12px; background: #fff; color: var(--water);
+           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+           font-weight: 600; font-size: 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .addph svg { width: 24px; height: 24px; }
+  .shots.empty .addph { grid-column: 1 / -1; aspect-ratio: auto; height: 58px; flex-direction: row; gap: 8px; font-size: 15px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -91,12 +102,22 @@
       <textarea id="tip" maxlength="500" placeholder="The best part, a tip for the next person, anything we could do better"></textarea>
     </div>
     <div class="field">
+      <span class="label">Photos <span class="opt">(optional, up to 4)</span></span>
+      <div class="shots empty" id="shots">
+        <label class="addph" id="addph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>
+          <span>Add photos</span>
+          <input type="file" id="pick" accept="image/*" multiple hidden>
+        </label>
+      </div>
+    </div>
+    <div class="field">
       <label class="label" for="name">Your first name</label>
       <input id="name" maxlength="60" autocomplete="given-name" placeholder="So Hussain knows who it's from">
     </div>
     <button class="send" id="send" type="submit" disabled>Send review</button>
     <p class="err" id="err" role="alert" hidden></p>
-    <p class="fine">Your first name and review may be shown on exploresoman.com.</p>
+    <p class="fine">Your first name, review and photos may be shown on exploresoman.com.</p>
   </form>
 
   <section class="card done" id="done" hidden>
@@ -124,6 +145,73 @@
     s.addEventListener("click", function () { rating = i + 1; paint(rating); send.disabled = false; err.hidden = true; });
   });
 
+  /* PHOTOS (optional, up to 4). Shown as small squares as soon as they're picked;
+     nothing uploads until Send. Each one is shrunk on the phone to a 1600 px JPEG
+     (a 5 MB phone photo becomes about 400 KB) and goes to the private bucket
+     review-photos at trip/<trip-id>/<random>.jpg. Only the dashboard can see them. */
+  var BASE = API.replace(/[/]+$/, ""), MAX = 4, shots = [],
+      shotsEl = document.getElementById("shots"), addph = document.getElementById("addph"),
+      pick = document.getElementById("pick");
+  function render() {
+    [].slice.call(shotsEl.querySelectorAll(".shot")).forEach(function (n) { n.parentNode.removeChild(n); });
+    shots.forEach(function (s, i) {
+      var d = document.createElement("div"); d.className = "shot";
+      d.innerHTML = '<img alt=""><button type="button" class="x" aria-label="Remove photo">&times;</button>';
+      d.querySelector("img").src = s.url;
+      d.querySelector(".x").addEventListener("click", function () {
+        try { URL.revokeObjectURL(s.url); } catch (e) {}
+        shots.splice(i, 1); render();
+      });
+      shotsEl.insertBefore(d, addph);
+    });
+    shotsEl.classList.toggle("empty", !shots.length);
+    addph.hidden = shots.length >= MAX;
+    addph.querySelector("span").textContent = shots.length ? "Add" : "Add photos";
+  }
+  pick.addEventListener("change", function () {
+    var files = [].slice.call(pick.files || []);
+    files.forEach(function (f) {
+      if (shots.length >= MAX) return;
+      if (!/^image[/]/.test(f.type || "") && !/[.](heic|heif|jpe?g|png|webp)$/i.test(f.name || "")) return;
+      shots.push({ file: f, url: URL.createObjectURL(f), path: null });
+    });
+    pick.value = ""; err.hidden = true; render();
+  });
+  function shrink(f) {
+    return new Promise(function (ok) {
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        try {
+          var W = img.naturalWidth, H = img.naturalHeight, k = Math.min(1, 1600 / Math.max(W, H)),
+              c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(u);
+          c.toBlob(function (b) { ok(b && b.size ? b : f); }, "image/jpeg", 0.82);
+        } catch (e) { ok(f); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); ok(f); };
+      img.src = u;
+    });
+  }
+  function rid() {
+    try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  }
+  function upload(s) {
+    if (s.path) return Promise.resolve(s.path);
+    return shrink(s.file).then(function (b) {
+      var type = b.type || "image/jpeg",
+          ext = type === "image/png" ? "png" : type === "image/webp" ? "webp" : /hei[cf]/.test(type) ? "heic" : "jpg",
+          path = "trip/" + TRIP + "/" + rid() + "." + ext;
+      if (ext === "jpg") type = "image/jpeg";
+      return fetch(BASE + "/storage/v1/object/review-photos/" + path, {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": type, "x-upsert": "false" },
+        body: b
+      }).then(function (r) { if (!r.ok) throw new Error("photo " + r.status); s.path = path; return path; });
+    });
+  }
+
   function showDone(name) {
     document.getElementById("thanks").textContent = name ? "Thank you, " + name + "!" : "Thank you!";
     form.hidden = true; done.hidden = false; window.scrollTo(0, 0);
@@ -132,6 +220,7 @@
   document.getElementById("again").addEventListener("click", function () {
     rating = 0; paint(0); send.disabled = true;
     document.getElementById("tip").value = "";
+    shots = []; render();
     done.hidden = true; form.hidden = false;
   });
 
@@ -141,11 +230,10 @@
     var name = document.getElementById("name").value.trim().slice(0, 60),
         tip = document.getElementById("tip").value.trim().slice(0, 500), dev = null;
     try { dev = localStorage.getItem("oman_device_id"); } catch (e) {}
-    send.disabled = true; send.textContent = "Sending..."; err.hidden = true;
-    fetch(API.replace(/\/+$/, "") + "/rest/v1/reviews", {
-      method: "POST",
-      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({
+    send.disabled = true; send.textContent = shots.length ? "Uploading photos..." : "Sending..."; err.hidden = true;
+    Promise.all(shots.map(upload)).then(function (paths) {
+      send.textContent = "Sending...";
+      var row = {
         spot: "trip:" + TRIP,
         published: false,
         stars: rating,
@@ -153,13 +241,22 @@
         name: name || null,
         tip: tip || null,
         device_id: dev
-      })
+      };
+      if (paths.length) row.photos = paths;   // only when there are photos: a review without any never depends on them
+      return fetch(BASE + "/rest/v1/reviews", {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(row)
+      });
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       try { localStorage.setItem(SENT, JSON.stringify({ name: name, at: new Date().toISOString() })); } catch (e) {}
+      shots = []; render();
       showDone(name);
-    }).catch(function () {
-      err.textContent = "That didn't send. Check your connection and tap Send again.";
+    }).catch(function (e) {
+      err.textContent = /^photo/.test(String(e && e.message))
+        ? "A photo didn't upload. Check your connection and tap Send again, or remove the photo."
+        : "That didn't send. Check your connection and tap Send again.";
       err.hidden = false;
     }).then(function () { send.textContent = "Send review"; send.disabled = !rating; });
   });

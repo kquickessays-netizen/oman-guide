@@ -184,6 +184,9 @@ td.num{color:var(--ink)}
   font-weight:500;background:var(--panel-2);color:var(--muted);border:1px solid var(--line-soft)}
 .pill.up{background:#e6f4ea;color:#137333;border-color:transparent}
 .pill.down{background:#fce8e6;color:#c5221f;border-color:transparent}
+.rvph{display:inline-block;width:56px;height:56px;margin:2px;border-radius:8px;overflow:hidden;
+  background:var(--panel-2);vertical-align:middle}
+.rvph img{width:100%;height:100%;object-fit:cover;display:block}
 .stars{color:#f29900;letter-spacing:1px}
 /* ----------------------------------------------------------------- actions */
 .act{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
@@ -500,6 +503,31 @@ td.num{color:var(--ink)}
       btn.disabled = false;
       toast("Could not save: " + String(e.message || e).slice(0, 120), true);
     }
+  }
+
+  /* Review photos live in the PRIVATE bucket review-photos. One call asks
+     Supabase for 1-hour signed links for every thumbnail on screen (the
+     dashboard user is allowed to read that bucket; nobody else is). */
+  async function signPhotos(scope) {
+    const links = [...scope.querySelectorAll("a.rvph[data-path]")];
+    if (!links.length || !session) return;
+    const paths = [...new Set(links.map(a => a.dataset.path))];
+    try {
+      const ask = () => fetch(URL_ + "/storage/v1/object/sign/review-photos", {
+        method: "POST",
+        headers: { apikey: KEY, Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ expiresIn: 3600, paths })
+      });
+      let r = await ask();
+      if (r.status === 401 && await refreshToken()) r = await ask();
+      if (!r.ok) return;
+      const out = await r.json(), by = {};
+      (out || []).forEach(x => { if (x && x.signedURL && !x.error) by[x.path] = URL_ + "/storage/v1" + x.signedURL; });
+      links.forEach(a => {
+        const u = by[a.dataset.path];
+        if (u) { a.href = u; a.querySelector("img").src = u; }
+      });
+    } catch (e) { /* thumbnails just stay blank */ }
   }
 
   /* Buttons are rebuilt on every draw, so they are wired after each draw
@@ -2293,6 +2321,12 @@ td.num{color:var(--ink)}
           raw: r => r.verdict },
         { h: "Name", get: r => esc(r.name || "—"), raw: r => r.name },
         { h: "What they wrote", cls: "wrap", get: r => esc(r.tip || "—"), raw: r => r.tip },
+        /* Optional photos on trip reviews (2 Dec 2026): private bucket
+           review-photos, so each thumbnail gets a 1-hour signed link after the
+           table renders (signPhotos). Tap one to open it full size. */
+        { h: "Photos", get: r => (r.photos && r.photos.length)
+            ? r.photos.map(p => `<a class="rvph" data-path="${esc(p)}" target="_blank" rel="noopener"><img alt=""></a>`).join("")
+            : "—", raw: r => (r.photos || []).length },
         { h: "Live", get: r => r.published
             ? `<span class="pill up">live</span>`
             : `<span class="pill down">hidden</span>`,
@@ -2346,6 +2380,7 @@ td.num{color:var(--ink)}
           even offline.
         </div>
         <div class="panel">${dataTable(revs, cols)}</div>`;
+      signPhotos(v);
       wireActions(v);
       return;
     }
