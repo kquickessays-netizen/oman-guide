@@ -953,6 +953,10 @@ td.num{color:var(--ink)}
       /* ---- how long they stayed ---- */
       dwellMedian: median(dwellEv.map(e => +propOf(e, "ms") || 0).filter(Boolean)),
       dwellReads: dwellEv.length,
+      /* scroll depth, sent with spot_time from 2 Dec 2026 (see the end of js/analytics.js) */
+      read: dwellEv.map(e => ({ id: propOf(e, "id"), d: propOf(e, "depth"), r: propOf(e, "reached"),
+                                f: +propOf(e, "fits") === 1, g: +propOf(e, "guide") === 1 }))
+                   .filter(x => x.id && x.d != null && x.d !== ""),
       dwellBySpot: (() => {
         const m = new Map();
         dwellEv.forEach(e => {
@@ -1555,6 +1559,29 @@ td.num{color:var(--ink)}
           vid = { st: vS.length, heard: vH.length, end: vH.filter(o => o.end).length,
                   avg: vL.length ? vL.reduce((x, y) => x + y, 0) / vL.length : 0 };
 
+    /* ---- how far people read a place (scroll depth, counting since 2 Dec 2026) ---- */
+    const RD = DATA.read || [], RDs = RD.filter(x => !x.f);
+    const SEC = { lede: "Intro", instarow: "Reel button", gonogo: "Safety box", specs: "Key facts", drawer: "Getting there",
+                  guidebox: "Go with a guide", livereviews: "Reviews", launchbox: "“Want to do this with a guide?”",
+                  verifynote: "“Checked” date", ratebox: "Rate it (the end)" };
+    const SECORD = Object.keys(SEC);
+    const depthBins = [["Only the top (under 40%)", d => d < 40], ["About half (40 to 74%)", d => d >= 40 && d < 75],
+                       ["Most of it (75 to 94%)", d => d >= 75 && d < 95], ["To the end (95% or more)", d => d >= 95]]
+      .map(([l, f]) => ({ l, n: RDs.filter(x => f(+x.d)).length }));
+    const secCount = new Map();
+    RD.forEach(x => { if (x.r) secCount.set(x.r, (secCount.get(x.r) || 0) + 1); });
+    const secBars = [...secCount.entries()]
+      .sort((a, b) => ((SECORD.indexOf(a[0]) + 1) || 99) - ((SECORD.indexOf(b[0]) + 1) || 99))
+      .map(([k, n]) => ({ l: SEC[k] || k, n }));
+    const guideSeen = RD.filter(x => x.g).length;
+    const byPlace = new Map();
+    RD.forEach(x => { if (!byPlace.has(x.id)) byPlace.set(x.id, []); byPlace.get(x.id).push(x); });
+    const placeRows = [...byPlace.entries()].map(([id, L]) => {
+      const S = L.filter(x => !x.f).map(x => +x.d).sort((a, b) => a - b);
+      return { id, n: L.length, med: S.length ? S[Math.floor(S.length / 2)] : null,
+               end: L.filter(x => !x.f && +x.d >= 95).length, guide: L.filter(x => x.g).length };
+    }).sort((a, b) => b.n - a.n).slice(0, 12);
+
     /* ---- the Cheat Sheet, same people basis (31 Oct) ---- */
     const pdf = { saw: peopleWhere(V, x => x.f.pdfSeen), open: peopleWhere(V, x => x.f.pdfOpen),
                   tap: peopleWhere(V, x => x.f.pdfCheckout), buy: peopleWhere(V, x => x.f.pdfBuy) };
@@ -1630,6 +1657,15 @@ td.num{color:var(--ink)}
       <div class="grid2">
         <div class="box"><h3>What people did</h3><p class="bs">People who did it at least once, of the ${nf(tot.people)} who came</p>
           ${did.map(r => hb(r.l, r.n, didMax, tot.people, "", r.c)).join("")}</div>
+        <div class="box"><h3>How far people read a place</h3><p class="bs">Every place opened and then closed, counting since 2 Dec 2026, all visitors in this range (the table filters above don't apply). ${nf(RD.length)} reads${RD.length - RDs.length ? `; ${nf(RD.length - RDs.length)} of them fitted on one screen (not counted in the depth bars)` : ""}.</p>
+          ${RD.length ? `${depthBins.map(r => hb(r.l, r.n, Math.max(1, ...depthBins.map(z => z.n)), RDs.length, "", "#0d5c63")).join("")}
+          <h3 style="margin-top:18px">Furthest part they reached</h3><p class="bs">The last block that came into view. A guide box came into view in ${nf(guideSeen)} of ${nf(RD.length)} reads (${pct(guideSeen, RD.length) || "0%"}).</p>
+          ${secBars.map(r => hb(r.l, r.n, Math.max(1, ...secBars.map(z => z.n)), RD.length, "", "#c8892f")).join("")}
+          <h3 style="margin-top:18px">By place</h3>
+          ${dataTable(placeRows, [{ h: "Place", get: r => esc(placeName(r.id)) }, { h: "Reads", cls: "num", get: r => nf(r.n) },
+            { h: "Typical depth", cls: "num", get: r => r.med == null ? "—" : r.med + "%" }, { h: "To the end", cls: "num", get: r => nf(r.end) },
+            { h: "Saw a guide box", cls: "num", get: r => nf(r.guide) }])}`
+            : `<div class="empty">No scroll data in this range yet. It counts from 2 Dec 2026.</div>`}</div>
         <div class="box"><h3>Welcome screen</h3><p class="bs">The first visit to the front page. Counting since 17 Oct.</p>
           ${wel.saw ? `<div class="wel">
             <div><b>${nf(wel.saw)}</b><span>saw it</span></div>
