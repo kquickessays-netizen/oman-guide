@@ -4373,7 +4373,7 @@ window.OMAN_AR = {
     "Pickup hotel or area": "فندق الاستلام أو المنطقة",
     "What's included": "إيش داخل في السعر",
     "Your day": "يومك",
-    "No booking fee, no card fee. The price is the guide's price.": "بدون رسوم حجز، وبدون رسوم بطاقة. السعر هو سعر المرشد نفسه.",
+    "No booking fee, no card fee. The price you see is what you pay.": "بدون رسوم حجز، وبدون رسوم بطاقة. السعر اللي تشوفه هو اللي تدفعه.",
     "Licensed guides only. Hussain confirms your date. You pay at the spot, or to the guide through a payment link.": "مرشدين مرخّصين بس. حسين يأكد لك التاريخ. تدفع في المكان، أو للمرشد عن طريق رابط دفع.",
     "Rather go on your own? Free in the guide:": "تريد تروح بروحك؟ ببلاش في الدليل:",
     "Frequently asked questions": "أسئلة متكررة",
