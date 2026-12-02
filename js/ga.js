@@ -41,7 +41,15 @@
     var all = (D.spots || []).concat(D.itineraries || []);
     for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i].name || all[i].title;
   }
+  /* A sign-in email link lands on '#access_token=...&refresh_token=...' (or
+     '?code=...'), and the access token carries the person's email. Never send
+     any of it to Google: such a page counts as the plain page it opened on.
+     (2 Dec 2026: these were going out as page addresses.) */
+  var AUTH = /(^|[#&?])(access_token|refresh_token|provider_token|token_hash|code|error_description|error_code)=|type=(recovery|magiclink|signup|invite|email_change)/;
+  var AUTH_PARAMS = ['access_token', 'refresh_token', 'provider_token', 'token', 'token_hash', 'code', 'type',
+                     'error', 'error_code', 'error_description', 'expires_at', 'expires_in', 'token_type'];
   function where() {
+    if (AUTH.test(location.hash)) return { path: location.pathname, title: document.title };
     var h = location.hash.replace(/^#\/?/, '').split('?')[0];
     if (!h) return { path: location.pathname, title: document.title };  // '/', '/info/x.html', '/p/x.html'
     var m = /^s\/([\w-]+)$/.exec(h);
@@ -54,6 +62,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get('src') && !q.get('utm_source')) q.set('utm_source', q.get('src'));
     q.delete('me');
+    AUTH_PARAMS.forEach(function (k) { q.delete(k); });
     var t = q.toString();
     return t ? '?' + t : '';
   }
