@@ -39,7 +39,8 @@ window.OMAN_AR = {
             "ساندويشات وسناك",
             "مشروبات وماي",
             "تصاريح الجزر",
-            "توصيل لمكانين للغطس السطحي (سنوركل)"
+            "توصيل لمكانين للغطس السطحي (سنوركل)",
+            "شامل الضريبة"
           ],
           "day": [
             "رحلة الصبح: من 8:30 الصبح إلى 1:30 الظهر",
@@ -55,7 +56,8 @@ window.OMAN_AR = {
             "ساندويشات وسناك",
             "مشروبات وماي",
             "تصاريح الجزر",
-            "توصيل لمكانين للغطس السطحي (سنوركل)"
+            "توصيل لمكانين للغطس السطحي (سنوركل)",
+            "شامل الضريبة"
           ],
           "day": [
             "08:30 القارب يطلع من ميناء السيب",
@@ -69,7 +71,8 @@ window.OMAN_AR = {
         "ساندويشات وسناك",
         "مشروبات وماي",
         "تصاريح الجزر",
-        "توصيل لمكانين للغطس السطحي (سنوركل)"
+        "توصيل لمكانين للغطس السطحي (سنوركل)",
+        "شامل الضريبة"
       ],
       "day": [
         "رحلة الصبح: من 8:30 الصبح إلى 1:30 الظهر",
@@ -88,9 +91,6 @@ window.OMAN_AR = {
         "غطس سطحي (سنوركل) مع السلاحف في جزر الديمانيات",
         "نص يوم، أو يوم كامل، من ميناء السيب"
       ],
-      "exc": [
-        "الضريبة: الأسعار ما تشمل الضريبة"
-      ],
       "addons": [
         {
           "name": "جو برو"
@@ -102,8 +102,17 @@ window.OMAN_AR = {
       "bring": [
         "لبس سباحة ومنشفة",
         "لبس ثاني",
-        "واقي شمس وماي"
+        "واقي شمس وماي",
+        "سناك ومشروبات زيادة",
+        "جو برو إذا عندك"
       ],
+      "licence": "شركة مرخّصة",
+      "who": "كل واحد يحب البحر ويريد يشوف الشعاب المرجانية بالغطس السطحي (سنوركل)",
+      "pay": [
+        "ادفع النص أونلاين عشان تحجز مكانك، أو ادفع المبلغ كامل.",
+        "فلوسك تروح مباشرة للشركة السياحية، عن طريق رابط نرسله لك."
+      ],
+      "payShort": "ادفع النص أو المبلغ كامل أونلاين، مباشرة للشركة السياحية عن طريق رابطنا.",
       "meet": "ميناء السيب."
     },
     "wadi-shab": {
@@ -4194,7 +4203,7 @@ window.OMAN_AR = {
     "Browse:": "تصفح:",
     "All places": "كل الأماكن",
     "Exploring Oman, a guide by Hussain, licensed Omani tour guide. Prices in Omani rial unless stated. Updated December 2026.": "Exploring Oman، دليل من حسين، مرشد سياحي عُماني مرخّص. الأسعار بالريال العُماني إلا إذا ذكرنا غير كذا. آخر تحديث ديسمبر 2026.",
-    "Operated by Mustakshif Marketing and Digital Content · مستكشف للتسويق والمحتوى الرقمي · CR 1677902 · Tax ID 2325583 · MoCIIP licence L3848106 · Muscat, Sultanate of Oman": "تديره مستكشف للتسويق والمحتوى الرقمي · سجل تجاري 1677902 · الرقم الضريبي 2325583 · ترخيص وزارة التجارة والصناعة وترويج الاستثمار L3848106 · مسقط، سلطنة عُمان",
+    "Operated by Mustakshif Marketing and Digital Content SPC · مستكشف للتسويق والمحتوى الرقمي ش.ش.و · CR 1677902 · Tax ID 2333191 · Licences L3977808, L3977812 · Muscat, Sultanate of Oman": "تديره مستكشف للتسويق والمحتوى الرقمي ش.ش.و · سجل تجاري 1677902 · الرقم الضريبي 2333191 · تراخيص وزارة التجارة والصناعة وترويج الاستثمار L3977808، L3977812 · مسقط، سلطنة عُمان",
     "If you face an issue or something is incorrect, please": "إذا شفت شي غلط أو واجهتك مشكلة،",
     "10–20": "10 إلى 20 ريال",
     "Travel info:": "معلومات عامة:",
@@ -4441,6 +4450,17 @@ window.OMAN_AR = {
     "Licensed guides only.": "مرشدين مرخّصين بس.",
     "Licensed operators only.": "شركات مرخّصة بس.",
     "Non-refundable": "ما ترجع فلوسها",
+    "Free cancellation up to 48 hours before (operator's policy)": "إلغاء ببلاش قبل 48 ساعة (حسب سياسة الشركة السياحية)",
+    "Weather or sea cancels it: the operator refunds you in full or gives you a new date": "إذا الجو أو البحر ألغاها: الشركة السياحية ترجع لك فلوسك كاملة أو تعطيك تاريخ ثاني",
+    "You pay the operator, so cancelling follows their policy: free up to 48 hours before the trip, full refund.": "تدفع للشركة السياحية، فالإلغاء حسب سياستها: ببلاش قبل الرحلة بـ 48 ساعة، وترجع فلوسك كاملة.",
+    "If weather or sea cancels it, the operator refunds you in full or gives you a new date, your choice.": "إذا الجو أو البحر ألغاها، الشركة ترجع لك فلوسك كاملة أو تعطيك تاريخ ثاني، على كيفك.",
+    "If anything goes wrong, message Hussain on WhatsApp and we'll take it up with the operator.": "إذا صار أي شي، كلّم حسين على واتساب ونتابعها مع الشركة.",
+    "Operator's policy: cancel up to 48 hours before for a full refund": "حسب سياسة الشركة السياحية: ألغِ قبل 48 ساعة وترجع فلوسك كاملة",
+    "Non-refundable (operator's policy)": "ما ترجع فلوسها (حسب سياسة الشركة السياحية)",
+    "Trips: you pay the licensed operator, so refunds follow the operator's policy shown on each trip.": "الرحلات: تدفع للشركة السياحية المرخّصة، فالاسترجاع حسب سياسة الشركة المكتوبة في كل رحلة.",
+    "Trip planning (paid to us): didn't help? Tell us what was missing within 14 days and we'll refund you.": "تخطيط الرحلة (تدفعه لنا): ما فادك؟ خبّرنا إيش كان ناقص خلال 14 يوم ونرجع لك فلوسك.",
+    "Exploring Oman is run by Mustakshif Marketing and Digital Content SPC, CR 1677902.": "Exploring Oman تديرها مستكشف للتسويق والمحتوى الرقمي ش.ش.و، سجل تجاري 1677902.",
+    "With a licensed operator.": "مع شركة سياحية مرخّصة.",
     "Only when you book 14+ days ahead": "بس إذا حجزت قبلها بـ 14 يوم أو أكثر",
     "Opened in WhatsApp": "انفتح في واتساب",
     "Pay now and save 10%": "ادفع الحين ووفر 10%",

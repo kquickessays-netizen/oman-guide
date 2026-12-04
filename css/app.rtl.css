@@ -4225,7 +4225,7 @@ textarea.tr-in{resize:vertical;min-height:62px}
 .tr-pop .tr-sheet .tr-qq{margin:0 0 6px;font-size:var(--fs-body);font-weight:800;color:var(--ink)}
 .tr-pop .tr-sheet .tr-qans{margin:0;font-size:var(--fs-small);line-height:1.45;color:var(--ink)}
 .tr-pop .tr-sheet .tr-qans b{display:block;margin-bottom:2px;font-size:var(--fs-label);font-weight:800;letter-spacing:normal;text-transform:uppercase;color:var(--water-dark)}
-.tr-pop .tr-bar{flex-wrap:wrap;row-gap:6px}.tr-opline{flex-basis:100%;font-size:var(--fs-label);line-height:1.35;color:var(--muted);text-align:center;text-wrap:balance}.tr-opline[hidden]{display:none}
+.tr-pop .tr-bar{flex-wrap:wrap;row-gap:6px}.tr-opline{flex-basis:100%;font-size:var(--fs-label);line-height:1.35;color:var(--muted);text-align:center;text-wrap:balance}.tr-opline[hidden]{display:none}.tr-co{margin:6px 0 0;font-size:var(--fs-label);line-height:1.45;color:var(--muted);text-align:center}.tr-co a{color:inherit;text-decoration:underline}
 .tr-extra{margin-bottom:6px}.tr-extra textarea{min-height:64px}
 
 /* ==== LOOK v1 START (tools/look1.css, do not edit here) ==== */
