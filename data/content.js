@@ -5983,22 +5983,25 @@ region: "muscat", coords: [23.5996602, 58.2488221],
                "Anything else?" card, a free-text request form.
      spots   = guide pages whose "Do this with a guide" button opens this trip.
      plan    = true for the plan card: opens the builder (pricing.plan, $110 flat). */
+  /* Daymaniyat overnight camping (OMR 95 / 45, VIP tent OMR 50) taken off 4 Dec 2026: the
+     Environment Authority stopped camping and overnight permits from 12 Nov 2026. The old
+     option is in the live repo history (before that commit), to put back when they reopen. */
   trips: [
     { id: "daymaniyat", badge: "Most requested", name: "Daymaniyat Islands", tag: "Snorkel with turtles on Oman's best reef",
-      region: "Leaves from Al Seeb port", short: "5 hours", dur: "Half day, full day or overnight",
+      region: "Leaves from Al Seeb port", short: "5 hours", dur: "Half day or full day",
       months: "Best Oct to May", photos: ["assets/trips/daymaniyat/1.jpg", "assets/trips/daymaniyat/2.jpg", "assets/trips/daymaniyat/3.jpg", "assets/trips/daymaniyat/4.jpg", "assets/trips/daymaniyat/5.jpg", "assets/trips/daymaniyat/6.jpg"],
-      opts: [{"id": "shared", "name": "Shared boat, half day", "desc": "From Al Seeb port, morning or afternoon", "adult": 29.4, "child": 15, "slotLabel": "Start time", "slots": ["Morning, 8:30 am to 1:30 pm", "Afternoon, 1:30 pm to 6:00 pm"], "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots"], "day": ["Morning trip: 8:30 am to 1:30 pm", "Afternoon trip: 1:30 pm to 6:00 pm", "Two snorkel stops, back at Al Seeb port"]}, {"id": "full", "name": "Shared boat, full day", "desc": "8:30 am to 6:00 pm. From Al Seeb port", "adult": 50, "child": 23, "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots"], "day": ["08:30 Boat leaves Al Seeb port", "Snorkel stops through the day", "18:00 Back at the port"]}, {"id": "overnight", "name": "Overnight camping at Daymaniyat Islands", "desc": "Crystal-clear waters by day, star-filled skies by night. Adult price includes camping permits. VIP tent per couple: OMR 50 extra. Infant 0 to 2 years: OMR 5", "adult": 95, "child": 45, "inc": ["Snorkeling, swimming and beach activities", "Cozy camping tents, blankets and sleeping mattresses", "All meals (BBQ dinner, breakfast, snacks and drinks)", "Portable chargers", "Life jackets, first aid kit and sanitized equipment", "Camping permits"], "dayTitle": "Your two days", "day": ["# Day 1", "13:20 Meet at the port", "13:30 Departure", "14:30 Snorkeling and swimming", "15:30 Beach stop, campsite arrival, time to freshen up and shower", "17:32 Sunset views", "20:00 Beachside BBQ dinner (vegetarian and vegan options available upon request)", "22:00 Bioluminescence experience and turtle spotting", "# Day 2", "05:30 Sunrise walk and island tour", "07:00 Breakfast", "08:00 Morning snorkeling", "12:30 Departure from the island"]}],
+      opts: [{"id": "shared", "name": "Shared boat, half day", "desc": "From Al Seeb port, morning or afternoon", "adult": 29.4, "child": 15, "slotLabel": "Start time", "slots": ["Morning, 8:30 am to 1:30 pm", "Afternoon, 1:30 pm to 6:00 pm"], "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots"], "day": ["Morning trip: 8:30 am to 1:30 pm", "Afternoon trip: 1:30 pm to 6:00 pm", "Two snorkel stops, back at Al Seeb port"]}, {"id": "full", "name": "Shared boat, full day", "desc": "8:30 am to 6:00 pm. From Al Seeb port", "adult": 50, "child": 23, "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots"], "day": ["08:30 Boat leaves Al Seeb port", "Snorkel stops through the day", "18:00 Back at the port"]}],
       inc: ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots"],
       day: ["Morning trip: 8:30 am to 1:30 pm", "Afternoon trip: 1:30 pm to 6:00 pm", "Two snorkel stops, back at Al Seeb port"],
       spots: ["daymaniyat"],
-      guide: {"name": "", "langs": ["English", "Arabic"]}, level: "Light", ages: "Child price 3 to 12 years. Infants 0 to 2: OMR 5 on the overnight trip", grp: "Shared boat",
-      hi: ["Snorkeling with turtles at the Daymaniyat Islands", "Half day, full day or overnight, from Al Seeb port", "Stay the night: beachside BBQ, bioluminescence and turtle spotting"],
+      guide: {"name": "", "langs": ["English", "Arabic"]}, level: "Light", ages: "Child price 3 to 12 years", grp: "Shared boat",
+      hi: ["Snorkeling with turtles at the Daymaniyat Islands", "Half day or full day, from Al Seeb port"],
       note: "",
-      exc: ["Tax: prices are exclusive of tax charges", "Infant 0 to 2 years: OMR 5 (overnight)"],
-      addons: [{ id: "gopro", name: "GoPro", omr: 10 }, { id: "scooter", name: "Sea scooter", omr: 13 }, { id: "vip", name: "VIP tent per couple", omr: 50, opts: ["overnight"] }],
+      exc: ["Tax: prices are exclusive of tax charges"],
+      addons: [{ id: "gopro", name: "GoPro", omr: 10 }, { id: "scooter", name: "Sea scooter", omr: 13 }],
       notfor: [],
       bring: ["Swimwear and a towel", "A change of clothes", "Sunscreen and water"],
-      meet: "Al Seeb port. Overnight trip: meet at the port at 1:20 pm." },
+      meet: "Al Seeb port." },
     { id: "wadi-shab", name: "Wadi Shab + Bimmah Sinkhole", tag: "Full day with a guide: the hike, the cave swim, the sinkhole on the way back",
       region: "Tiwi, 1h40 from Muscat", short: "9 hours", dur: "Full day from Muscat",
       months: "Best Oct to Apr", photos: ["assets/trips/wadi-shab/1.jpg", "assets/experiences/bimmah-sinkhole-2.jpg|Photo: Krzysztof Ziarnek, Kenraiz · CC BY-SA 4.0 · Wikimedia Commons", "assets/trips/wadi-shab/2.jpg", "assets/trips/wadi-shab/3.jpg", "assets/trips/wadi-shab/4.jpg", "assets/experiences/bimmah-sinkhole-3.jpg|Photo: Krzysztof Ziarnek, Kenraiz · CC BY-SA 4.0 · Wikimedia Commons", "assets/trips/wadi-shab/5.jpg", "assets/trips/wadi-shab/6.jpg"],
