@@ -548,8 +548,10 @@ td.num{color:var(--ink)}
 
   /* PostgREST hands out 1000 rows a request. The first request asks for the
      total, then the rest are fetched 4 at a time instead of one after another:
-     28 days of events loads in a couple of seconds, not twenty. */
-  async function readAll(table, query, cap) {
+     28 days of events loads in a couple of seconds, not twenty.
+     noCount: skip the total and read page after page (readEvents uses it for
+     its one-day slices, where a total costs more than it saves). */
+  async function readAll(table, query, cap, noCount) {
     cap = cap || 400000;
     const PAGE = 1000;
     const one = async (from, count) => {
@@ -579,7 +581,7 @@ td.num{color:var(--ink)}
         return { rows: await r.json(), total };
       }
     };
-    const first = await one(0, true);
+    const first = await one(0, !noCount);
     const out = first.rows.slice();
     if (out.length < PAGE) return out;
     if (!isFinite(first.total)) {                 // no total exposed: the old way, one page at a time
@@ -651,13 +653,44 @@ td.num{color:var(--ink)}
     return t ? JSON.parse(t) : null;
   }
 
+  /* EVENTS IN ONE-DAY SLICES (4 Dec 2026). The site now logs 1,500-1,900
+     events a day, so "28 days" (it also reads the 28 days before, for the
+     "vs the 28 days before" lines) is about 67,000 rows. One long read with a
+     total count and deep page offsets made the database give up (statement
+     timeout, 57014): the page sat on "Loading…" and ended "Could not load",
+     and no tab showed at all. Now the range is cut into one-day slices, read
+     8 at a time; each slice is two or three short pages, newest first, with
+     id as the tie-break so no row is skipped or read twice between pages.
+     Nothing exists before the first event (29 Jul 2026), so "All time" starts
+     there instead of at 1970. */
+  const FIRST_EVENT = Date.parse("2026-07-29T00:00:00Z");
+  async function readEvents(fromMs, toMs, select) {
+    const SLICE = 864e5, cuts = [];
+    fromMs = Math.max(fromMs || 0, FIRST_EVENT);
+    for (let b = toMs; b > fromMs; b -= SLICE) cuts.push([Math.max(fromMs, b - SLICE), b]);
+    const parts = new Array(cuts.length);
+    let k = 0;
+    await Promise.all(Array.from({ length: Math.min(8, cuts.length) }, async () => {
+      while (k < cuts.length) {
+        const j = k++, [a, b] = cuts[j];
+        parts[j] = await readAll("events", "created_at=gte." + new Date(a).toISOString()
+          + "&created_at=lt." + new Date(b).toISOString() + "&" + select, null, true);
+      }
+    }));
+    return [].concat(...parts);
+  }
+
   async function loadAll() {
     const R = rangeNow();
     const lo = R.ps != null ? R.ps : R.cs;
-    const since = "created_at=gte." + (lo > 0 ? new Date(lo).toISOString() : "1970-01-01T00:00:00Z")
-      + (day || custom ? "&created_at=lt." + new Date(R.ce).toISOString() : "");
+    /* Visitor events fail SOFT: if they cannot be read, Leads, Questions,
+       Emails, Reviews and Accounts still open, and Performance says why it
+       is empty instead of the whole page saying "Could not load". */
+    let eventsErr = null;
     const [events, subs, bookings, reviews] = await Promise.all([
-      readAll("events", since + "&select=created_at,event,props,device_id,email&order=created_at.desc"),
+      readEvents(lo, Math.min(R.ce, Date.now() + 60000),
+                 "select=created_at,event,props,device_id,email&order=created_at.desc,id.desc")
+        .catch(e => { if (e.auth) throw e; eventsErr = String(e.message || e); return []; }),
       readAll("subscribers", "select=*&order=created_at.desc"),
       readAll("bookings", "select=*&order=created_at.desc"),
       readAll("reviews", "select=*&order=created_at.desc")
@@ -684,7 +717,7 @@ td.num{color:var(--ink)}
        the read errors and the tab shows how to switch it on. */
     let questions = null;
     try { questions = await readAll("questions", "select=*&order=created_at.desc"); } catch (e4) { questions = null; }
-    return { events, R, internalIds, subs, bookings, reviews, accounts, usaves, uvisits, udevices, questions };
+    return { events, eventsErr, R, internalIds, subs, bookings, reviews, accounts, usaves, uvisits, udevices, questions };
   }
 
   /* ------------------------------------------------------------- crunching */
@@ -2154,6 +2187,119 @@ td.num{color:var(--ink)}
     if (ex) ex.onclick = () => csv(people, pCols, "video-viewers.csv");
   }
 
+  /* ================= ACCOUNTS (back 4 Dec 2026) =========================
+     The tab lost its page in the 19 Oct Search Console rebuild (the button
+     stayed, a click drew Performance). This is the 18 Oct page, read-only:
+     the Ban / Delete buttons are left out because the database lets only the
+     Supabase owner account do those. Since 30 Nov sign-ups replace the lead
+     form, so this is where new people show up. */
+  function drawAccounts(c, v, rangeLabel) {
+    if (!c.accounts) {
+      v.innerHTML = `<h2 class="sec">Accounts</h2>
+        <div class="note">The accounts list could not be read. Check that
+        <code>delivery/stats-accounts-access.sql</code> has been run in Supabase, then click Refresh.</div>`;
+      return;
+    }
+    const acc = c.accounts;
+    const banned = r => r.banned_until && new Date(r.banned_until) > new Date();
+    const devByUser = new Map();
+    c.udevices.forEach(dv => {
+      const cur = devByUser.get(dv.user_id);
+      if (!cur || new Date(dv.last_seen) > new Date(cur.last_seen)) devByUser.set(dv.user_id, dv);
+    });
+    // "From": what they said at sign-up wins; the device time zone fills in.
+    const whereOf = r => {
+      if (r.country) return r.country;
+      const dv = devByUser.get(r.id);
+      return dv ? countryOf(dv.tz) : "—";
+    };
+
+    /* ---- one account's own page ---- */
+    if (userDetail) {
+      const u = acc.find(x => x.id === userDetail);
+      if (!u) { userDetail = null; return drawAccounts(c, v, rangeLabel); }
+      const devs = c.udevices.filter(d => d.user_id === u.id);
+      const saves = c.usaves.filter(x => x.user_id === u.id);
+      const visits = c.uvisits.filter(x => x.user_id === u.id);
+      const idList = rows => rows.length
+        ? `<div class="tblwrap"><table><tbody>` + rows.map(x =>
+            `<tr><td>${esc(placeName(x.spot_id))}</td><td class="num">${esc(fmtDate(x.created_at || ""))}</td></tr>`).join("") +
+          `</tbody></table></div>`
+        : `<div class="empty">Nothing yet.</div>`;
+      v.innerHTML = `
+        <p><button class="ghost" id="uBack">‹ All accounts</button></p>
+        <h2 class="sec">${esc(u.name || u.email || "Account")}
+          ${banned(u) ? `<span class="pill down">banned</span>` : `<span class="pill up">active</span>`}</h2>
+        <div class="tiles">
+          ${tile("Email", u.email || "—", "")}
+          ${tile("From", whereOf(u), devs.length ? "device says " + countryOf((devByUser.get(u.id) || {}).tz) : "no device seen yet")}
+          ${tile("Joined", fmtDate(u.created_at), u.confirmed_at ? "confirmed " + fmtDate(u.confirmed_at) : "email NOT confirmed")}
+          ${tile("Last signed in", u.last_sign_in ? fmtDate(u.last_sign_in) : "—", "")}
+          ${tile("Saved / been / reviews", nf(u.saves) + " / " + nf(u.visits) + " / " + nf(u.reviews), "all time")}
+        </div>
+        <h2 class="sec">Devices <span class="pill">${nf(devs.length)}</span></h2>
+        <div class="panel">${devs.length ? `<div class="tblwrap"><table><thead><tr>
+            <th>Where</th><th>Device</th><th>Browser</th><th class="num">Last seen</th></tr></thead><tbody>` +
+          devs.map(d => `<tr><td>${esc(countryOf(d.tz))}</td><td>${esc([d.kind, d.os].filter(Boolean).join(" · ") || "—")}</td>
+            <td>${esc(d.browser || "—")}</td><td class="num">${esc(fmtDate(d.last_seen))}</td></tr>`).join("") +
+          `</tbody></table></div>` : `<div class="empty">No signed-in visit recorded yet.</div>`}</div>
+        <h2 class="sec">Saved <span class="pill">${nf(saves.length)}</span></h2>
+        <div class="panel">${idList(saves)}</div>
+        <h2 class="sec">Been there <span class="pill">${nf(visits.length)}</span></h2>
+        <div class="panel">${idList(visits)}</div>`;
+      $("#uBack").onclick = () => { userDetail = null; draw(); };
+      return;
+    }
+
+    /* ---- every account ---- */
+    const accNew = acc.filter(a => inWindow(a.created_at));
+    const confirmed = acc.filter(a => a.confirmed_at).length;
+    const active = acc.filter(a => a.last_sign_in && inWindow(a.last_sign_in)).length;
+    const sBySlot = new Map();
+    acc.filter(a => inWindow(a.created_at)).forEach(a => {
+      const k = slotOf(a.created_at); sBySlot.set(k, (sBySlot.get(k) || 0) + 1); });
+    const signupSeries = slots(days || 30).map(x => Object.assign(x, { n: sBySlot.get(x.key) || 0 }));
+    const cols = [
+      { h: "Name",      get: r => `<button class="act go" data-uview="${esc(r.id)}">${esc(r.name || r.email || "—")}</button>`, raw: r => r.name || "" },
+      { h: "Email",     get: r => `<span class="mono">${esc(r.email || "")}</span>`, raw: r => r.email || "" },
+      { h: "Joined",    get: r => esc(fmtDate(r.created_at)), raw: r => r.created_at },
+      { h: "Confirmed", get: r => r.confirmed_at ? "✓" : `<span style="color:var(--warn)">not yet</span>`, raw: r => r.confirmed_at ? "yes" : "no" },
+      { h: "Last signed in", get: r => r.last_sign_in ? esc(fmtDate(r.last_sign_in)) : "—", raw: r => r.last_sign_in || "" },
+      { h: "From",      get: r => esc(whereOf(r)), raw: r => whereOf(r) },
+      { h: "Saved",     get: r => nf(r.saves), cls: "num", raw: r => r.saves },
+      { h: "Been",      get: r => nf(r.visits), cls: "num", raw: r => r.visits },
+      { h: "Reviews",   get: r => nf(r.reviews), cls: "num", raw: r => r.reviews },
+      { h: "Status",    get: r => banned(r) ? `<span class="pill down">banned</span>` : `<span class="pill up">active</span>`,
+        raw: r => banned(r) ? "banned" : "active" }
+    ];
+    v.innerHTML = `
+      <h2 class="sec">Accounts, ${esc(rangeLabel)}</h2>
+      <div class="tiles">
+        ${tile("Accounts", nf(acc.length), "signed up, all time", "teal")}
+        ${tile("New", nf(accNew.length), rangeLabel, "teal")}
+        ${tile("Confirmed", acc.length ? Math.round(confirmed / acc.length * 100) + "%" : "—",
+               nf(confirmed) + " confirmed their email", "gold")}
+        ${tile("Signed in", nf(active), rangeLabel)}
+        ${tile("Saved places", nf(c.usaves.length), "on accounts, all time")}
+        ${tile("Been-theres", nf(c.uvisits.length), "on accounts, all time")}
+      </div>
+      <h2 class="sec">Sign-ups per ${day ? "hour" : "day"}</h2>
+      ${chart(signupSeries)}
+      <h2 class="sec">Every account <span class="pill">${nf(acc.length)}</span>
+        <button class="ghost" id="expUsers" style="margin-left:auto">Export CSV</button></h2>
+      <div class="panel">${dataTable(acc, cols)}</div>
+      <div class="note">Click a name to see what that person saved, ticked and signed in on.
+        An account that never confirms its email usually means the mail went to spam.</div>
+      <h2 class="sec">Most saved by account holders</h2>
+      <div class="panel">${barTable(tally(c.usaves, r => r.spot_id), ["Place", "Saves"], { limit: 25, label: placeName })}</div>
+      <h2 class="sec">Most "been there" by account holders</h2>
+      <div class="panel">${barTable(tally(c.uvisits, r => r.spot_id), ["Place", "Been"], { limit: 25, label: placeName })}</div>`;
+    const exp = $("#expUsers");
+    if (exp) exp.onclick = () => csv(acc, cols, "exploresoman-accounts.csv");
+    v.querySelectorAll("button[data-uview]").forEach(b =>
+      b.onclick = () => { userDetail = b.dataset.uview; draw(); });
+  }
+
   function draw() {
     const c = DATA;
     renderTabs(c);
@@ -2162,8 +2308,17 @@ td.num{color:var(--ink)}
       ? (day === today() ? "today" : day === addDays(today(), -1) ? "yesterday" : dayLabelOf(day))
       : custom ? rangeText() : rangeText().toLowerCase();
 
+    if (c.eventsErr && (tab === "performance" || tab === "video" || tab === "events")) {
+      v.innerHTML = `<h2 class="sec">Visitor numbers did not load for ${esc(rangeLabel)}</h2>
+        <div class="panel"><p style="margin:0 0 8px">The database took too long to answer, so
+        People, Visits, Video and Raw events are empty for this range. Click <b>Refresh</b>
+        or pick a shorter range. Leads, Questions, Emails, Reviews and Accounts are fine.</p>
+        <p class="note" style="margin:0">${esc(c.eventsErr.slice(0, 200))}</p></div>`;
+      return;
+    }
     if (tab === "performance") return drawPerf(v);
     if (tab === "video") return drawVideo(v);
+    if (tab === "users") return drawAccounts(c, v, rangeLabel);
 
     if (tab === "locked") {
       v.innerHTML = `
@@ -2466,6 +2621,7 @@ td.num{color:var(--ink)}
       DATA = crunch(Object.assign({}, raw, { events: M.curEvents, dropped: M.ours + M.bots,
                                              bookings: realB.filter(b => !isPdfRow(b)) }));
       DATA.M = M;
+      DATA.eventsErr = raw.eventsErr;
       DATA.questions = raw.questions;
       DATA.pdfOrders = realB.filter(isPdfRow);
       DATA.testRows = raw.bookings.length - realB.length;
