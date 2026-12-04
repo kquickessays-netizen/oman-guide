@@ -95,6 +95,7 @@
     [new RegExp("^" + PR + " per person$"), function (m) { return cur(m[1]) + " للشخص"; }],
     [new RegExp("^[+] " + PR + " per added day$"), function (m) { return "+ " + cur(m[1]) + " لكل يوم زيادة"; }],
     [new RegExp("^" + PR + " for day 1, then " + PR + " a day$"), function (m) { return cur(m[1]) + " لأول يوم، وبعدها " + cur(m[2]) + " لكل يوم"; }],
+    [new RegExp("^" + PR + " a day$"), function (m) { return cur(m[1]) + " لكل يوم"; }],
     [/^(.+ · .+)$/, function (m) {                        /* "1 day · 2 adults · free cancellation": every part on its own */
       var parts = m[1].split(" · "), out = [];
       for (var i = 0; i < parts.length; i++) { var x = /[A-Za-z]/.test(parts[i]) ? lookup(parts[i]) : parts[i]; if (x == null) return null; out.push(x); }
@@ -140,13 +141,13 @@
     [/^My trip:$/, function () { return "خطتي:"; }],
     [/^Start time: (.+)$/, function (m) { return "وقت البداية: " + m[1]; }],
     [/^Extras: (.+)$/, function (m) { return "الإضافات: " + omr(m[1].replace(/ x(\d+)/g, " ×$1").replace(/ for (\d+):/g, " لـ $1:")); }],
-    [/^Cancellation: free up to 48 hours before$/, function () { return "الإلغاء: ببلاش قبل 48 ساعة"; }],
+    [/^Cancellation: free up to (\d+) hours before$/, function (m) { return "الإلغاء: ببلاش قبل " + m[1] + " ساعة"; }],
     [/^Total: (.+)$/, function (m) { return "المجموع: " + omr(m[1].replace(/, saved /, "، ووفرت ")); }],
     [/^Pickup: ([\s\S]*)$/, function (m) { return "الاستلام: " + m[1]; }],
     [/^(\d+) (car|boat)s? \(up to (\d+) per (?:car|boat)\), (.+?)( a day each| each)$/, function (m) {
       var u = m[2] === "boat" ? count(m[1], "قارب واحد", "قاربين", "قوارب", "قارب") : count(m[1], "سيارة وحدة", "سيارتين", "سيارات", "سيارة");
       return u + " (لين " + m[3] + " في " + (m[2] === "boat" ? "القارب" : "السيارة") + ")، " + omr(m[4]) + (m[5] === " each" ? " للوحدة" : " للوحدة باليوم"); }],
-    [/^Cancel up to 48 hours before for a full refund$/, function () { return "ألغِ قبل 48 ساعة وترجع فلوسك كاملة"; }],
+    [/^Cancel up to (\d+) hours before for a full refund$/, function (m) { return "ألغِ قبل " + m[1] + " ساعة وترجع فلوسك كاملة"; }],
     [/^(\d+) (car|boat)s?$/, function (m) { return m[2] === "boat" ? count(m[1], "قارب واحد", "قاربين", "قوارب", "قارب") : count(m[1], "سيارة وحدة", "سيارتين", "سيارات", "سيارة"); }],
     /* Explore */
     [/^(\d+) places across Oman, from a licensed guide\. For each one: the drive, the walk in, the entry fee, the right month, and whether I'd tell you to skip it\.$/,
