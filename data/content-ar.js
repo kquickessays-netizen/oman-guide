@@ -4221,7 +4221,7 @@ window.OMAN_AR = {
     "Refunds": "الاسترجاع",
     "Browse:": "تصفح:",
     "All places": "كل الأماكن",
-    "Exploring Oman, a guide by Hussain, licensed Omani tour guide. Prices in Omani rial unless stated. Updated October 2026.": "Exploring Oman، دليل من حسين، مرشد سياحي عُماني مرخّص. الأسعار بالريال العُماني إلا إذا ذكرنا غير كذا. آخر تحديث أكتوبر 2026.",
+    "Exploring Oman, a guide by Hussain, licensed Omani tour guide. Prices in Omani rial unless stated. Updated December 2026.": "Exploring Oman، دليل من حسين، مرشد سياحي عُماني مرخّص. الأسعار بالريال العُماني إلا إذا ذكرنا غير كذا. آخر تحديث ديسمبر 2026.",
     "Operated by Mustakshif Marketing and Digital Content · مستكشف للتسويق والمحتوى الرقمي · CR 1677902 · Tax ID 2325583 · MoCIIP licence L3848106 · Muscat, Sultanate of Oman": "تديره مستكشف للتسويق والمحتوى الرقمي · سجل تجاري 1677902 · الرقم الضريبي 2325583 · ترخيص وزارة التجارة والصناعة وترويج الاستثمار L3848106 · مسقط، سلطنة عُمان",
     "If you face an issue or something is incorrect, please": "إذا شفت شي غلط أو واجهتك مشكلة،",
     "10–20": "10 إلى 20 ريال",
