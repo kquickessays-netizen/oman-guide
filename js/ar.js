@@ -76,6 +76,7 @@
     [new RegExp("^" + PR + "$"), function (m) { return cur(m[1]); }],
     [new RegExp("^" + PR + " [/](car|room|person)$"), function (m) { return cur(m[1]) + " " + { car: "للسيارة", room: "للغرفة", person: "للشخص" }[m[2]]; }],
     [/^Day (\d+)$/, function (m) { return "اليوم " + m[1]; }],
+    [/^Just show me the (\d+) places$/, function (m) { return "بس وريني الـ" + m[1] + " مكان"; }],
     /* Book & plan */
     [new RegExp("^" + MON + "$"), function (m) { return MONTH[m[1]]; }],
     [/^(\d+) adults?$/, function (m) { return count(m[1], "كبير واحد", "كبيرين", "كبار", "كبير"); }],
@@ -227,9 +228,32 @@
   function noPound(root) {
     if (root.querySelectorAll) root.querySelectorAll('option[value="GBP"]').forEach(function (o) { o.remove(); });
   }
+  /* The welcome screen's three lines have a bold part in the middle, so no single
+     piece of text is a whole sentence and the piece-by-piece swap left them English
+     (found 4 Dec). They are swapped as whole lines, before the piece-by-piece pass. */
+  var WC = [
+    [/^(\d+) places, pinned to the parking, not the middle of the valley$/,
+      function (m) { return "<b>" + m[1] + " مكان</b>، كل واحد محدد عند المواقف، مو في نص الوادي"; }],
+    [/^The drive, the walk in, the entry fee and the right month$/,
+      function () { return "الطريق، والمشي، و<b>سعر الدخول</b>، والشهر الصح"; }],
+    [/^Day plans with what they actually cost, to the rial$/,
+      function () { return "برامج أيام فيها <b>كم بتكلفك بالضبط</b>، لين آخر بيسة"; }]
+  ];
+  function wcLines(root) {
+    var els = root.matches && root.matches(".wc-list li") ? [root]
+      : root.querySelectorAll ? root.querySelectorAll(".wc-list li") : [];
+    for (var k = 0; k < els.length; k++) {
+      var li = els[k], t = li.textContent.replace(/\s+/g, " ").trim();
+      for (var i = 0; i < WC.length; i++) {
+        var m = WC[i][0].exec(t);
+        if (m) { li.innerHTML = WC[i][1](m); break; }
+      }
+    }
+  }
   function walk(root) {
     if (root.nodeType === 3) { doText(root); return; }
     if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    wcLines(root);
     noPound(root);
     doAttrs(root);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
