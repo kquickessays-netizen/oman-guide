@@ -728,7 +728,7 @@ window.OMAN_DATA = {
       tags: ["swimming","hiking","photography","canyoning"],
       guide: "",
       hikeTime: "45–60 min each way from the boat drop",
-      swimTime: "1 hr, the last 200m to the cave is swim-only",
+      swimTime: "1 hr back and forth, the last 200m to the cave is swim-only",
       bring: {
         essential: ["Water shoes (grippy, drain fast)", "Dry bag, there is no dry route to the cave", "2L water per person", "Sun hat"],
         optional: ["Goggles or a mask, the cave is worth seeing underwater", "GoPro / waterproof phone case", "Waterproof head torch for the cave", "Small towel", "Cash for the boat (~OMR 1)"]
