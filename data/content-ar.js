@@ -4525,7 +4525,26 @@ window.OMAN_AR = {
     "Hide this": "إخفاء",
     "A newer version of the guide is ready.": "فيه نسخة أحدث من الدليل جاهزة.",
     "Update": "تحديث",
-    "Filter": "فلتر"
+    "Filter": "فلتر",
+    "Home": "الرئيسية",
+    "Find your next trip in Oman": "دوّر على رحلتك الجاية في عُمان",
+    "Experience": "التجربة",
+    "All experiences": "كل التجارب",
+    "Add a date": "اختار تاريخ",
+    "Who": "كم شخص",
+    "Search": "بحث",
+    "Done": "تم",
+    "You recently explored": "آخر شي شفته",
+    "Spots to see": "أماكن تشوفها",
+    "Browse by type": "تصفّح حسب النوع",
+    "Itineraries, day by day": "برامج الرحلات، يوم بيوم",
+    "See all": "شوف الكل",
+    "Trip": "رحلة",
+    "Itinerary": "برنامج رحلة",
+    "In season": "وقته الحين",
+    "\"These are the best trips I have done in Oman, with the guides I actually go with.\"": "«هذي أحلى رحلات سويتها في عُمان، مع المرشدين اللي أروح معهم.»",
+    "I just want to see some spots": "أريد بس أشوف الأماكن",
+    "Show me the spots": "وريني الأماكن"
   }
 };
 

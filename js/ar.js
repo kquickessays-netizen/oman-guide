@@ -77,6 +77,14 @@
     [new RegExp("^" + PR + " [/](car|room|person)$"), function (m) { return cur(m[1]) + " " + { car: "للسيارة", room: "للغرفة", person: "للشخص" }[m[2]]; }],
     [/^Day (\d+)$/, function (m) { return "اليوم " + m[1]; }],
     [/^Just show me the (\d+) places$/, function (m) { return "بس وريني الـ" + m[1] + " مكان"; }],
+    /* Home (12 Dec 2026): the search card, the price-for-your-party line, the rows */
+    [/^(\d+) (?:person|people)$/, function (m) { return count(m[1], "شخص واحد", "شخصين", "أشخاص", "شخص"); }],
+    [/^for (\d+) (?:person|people)(, per day)?$/, function (m) { var n = +m[1]; return (n === 1 ? "لشخص واحد" : n === 2 ? "لشخصين" : "لـ" + n + " " + (n <= 10 ? "أشخاص" : "شخص")) + (m[2] ? "، لكل يوم" : ""); }],
+    [/^per person, (\d+) people or more$/, function (m) { return "للشخص، من " + count(m[1], "شخص واحد", "شخصين", "أشخاص", "شخص") + " وفوق"; }],
+    [/^(\d+) trips?$/, function (m) { return count(m[1], "رحلة وحدة", "رحلتين", "رحلات", "رحلة"); }],
+    [new RegExp("^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\\d+) " + MON + "$"), function (m) { return DAY[m[1]] + " " + m[2] + " " + MONTH[m[3]]; }],
+    [new RegExp("^Good in " + MON + "$"), function (m) { return "وقتها في " + MONTH[m[1]]; }],
+    [/^See all (\d+) →$/, function (m) { return "شوف الكل (" + m[1] + ") ←"; }],
     /* Book & plan */
     [new RegExp("^" + MON + "$"), function (m) { return MONTH[m[1]]; }],
     [/^(\d+) adults?$/, function (m) { return count(m[1], "كبير واحد", "كبيرين", "كبار", "كبير"); }],

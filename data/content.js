@@ -103,6 +103,27 @@ window.OMAN_DATA = {
     //     fills the frame survives that size. <<<
     aboutPhoto: "assets/hussain.jpg",
 
+    /* HOME v3 (12 Dec 2026). noWelcome = no start screen. homeMerged = the Experiences page is Home
+       (search on top, rows under the trips). */
+    noWelcome: true,
+    homeMerged: true,
+    /* noPlanNudge = the "Want me to plan your trip?" pop-up and its bar above the tabs stay off. */
+    noPlanNudge: true,
+
+    /* THE PROMO SLOT: the top of Home. Change these lines to push something else.
+       on:false (or a past `until`) = Home shows its normal headline again.
+       to = where the button goes: a page ("#/s/<place id>") or a trip ("trip:<trip id>"). */
+    promo: {
+      on: false,   /* OFF for now (12 Dec 2026): the offer gets set up later */
+      title: "Bioluminescence is here",
+      line: "The sea at Qantab glows blue on dark, calm nights. Nov to Feb, never guaranteed.",
+      cta: "See how to catch it",
+      to: "#/s/bioluminescence-qantab",
+      img: "assets/experiences/bioluminescence-qantab-2.jpg",
+      pos: "center 100%", size: "150%", posWide: "center 62%",   /* optional: where the photo sits (phone, wide screen) and how big */
+      from: "2026-11-01", until: "2027-02-28"
+    },
+
     /* >>> FREE LAUNCH MODE <<<
        true  = the ENTIRE guide is free for everyone: all spots, itineraries
                and the Planner, and every lock in the app disappears.
@@ -624,7 +645,14 @@ window.OMAN_DATA = {
      automatically from each spot's `type`. A spot's `cat` still exists: it's how
      the data is organised, not how it's navigated. */
   categories: [
-    { id: "info", label: "Info", icon: "ℹ️", blurb: "Rules, money, SIMs, transport, read before you land.", special: "info" },
+    /* HOME v3 (12 Dec 2026): Home and Experiences are one page. Same address (#/plan), so every
+       old link still lands here. Its tab icon (a house) is drawn in app.js. */
+    { id: "plan", label: "Home", icon: "🏠", blurb: "Search, book a trip, and the places to see.", special: "planner",
+      intro: [
+        "Answer five questions and the planner routes a trip around you, days, pace, interests, fitness, vehicle, heat.",
+        "Or scroll down for the hand-built routes: 3 days, 5 days, 7 days."
+      ] },
+
 
     // NOTE ON `intro`: only write one where it tells the reader something the
     // screen doesn't already show them. Explore's used to describe the filter
@@ -647,13 +675,10 @@ window.OMAN_DATA = {
         "Any other month: empty beaches and the frankincense coast, warm and quiet."
       ] },
 
-    { id: "plan", label: "Experiences", icon: "🗺️", blurb: "Build your own trip, or follow one of mine.", special: "planner",
-      intro: [
-        "Answer five questions and the planner routes a trip around you, days, pace, interests, fitness, vehicle, heat.",
-        "Or scroll down for the hand-built routes: 3 days, 5 days, 7 days."
-      ] },
+    { id: "routes", label: "Itineraries", icon: "🧭", blurb: "Hand-built routes, day by day.", special: "routes" },
 
-    { id: "routes", label: "Itineraries", icon: "🧭", blurb: "Hand-built routes, day by day.", special: "routes" }
+    /* Info sits last in the bar (12 Dec 2026): Home, Explore, Itineraries, Info */
+    { id: "info", label: "Info", icon: "ℹ️", blurb: "Rules, money, SIMs, transport, read before you land.", special: "info" }
   ],
 
   /* Region model, the planner clusters days by region and costs the drive
