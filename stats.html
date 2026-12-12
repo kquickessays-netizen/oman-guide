@@ -1136,7 +1136,7 @@ td.num{color:var(--ink)}
     return m;
   })();
   const placeName = id => NAMES.get(id) || String(id || "unknown").replace(/-/g, " ");
-  const PAGE_NAMES = { wadis: "Front page", explore: "Explore", plan: "Plan", routes: "Routes",
+  const PAGE_NAMES = { wadis: "Front page", explore: "Explore", plan: "Plan (Home tab since 12 Dec)", routes: "Routes",
     info: "Info", about: "About", planmytrip: "Trip form", shop: "Shop", saved: "Saved" };
   const normTab = t => String(t || "").replace(/^#?\/?/, "").replace(/\.html.*$/, "").replace(/[?#].*$/, "");
   function pageName(t) {
@@ -1227,10 +1227,14 @@ td.num{color:var(--ink)}
      happening and never start one, so a page waking up in a background tab
      is not a visit. */
   const PASSIVE = new Set(["session", "ask_earned", "spot_time", "error", "vsl_watch"]);
+  /* THE NEW HOME went live on 12 Dec 2026 at 20:55 Muscat time (commit f7bdb2b). From then on a trip
+     card tapped with src "plan" is a card on Home; before, it was the Experiences page. */
+  const HOME_T0 = Date.parse("2026-12-12T16:55:18Z");
   const DID = new Set(["spot", "search", "maps_click", "save", "been", "plan", "type_filter", "whatsapp_click",
     "share", "insta_click", "aff_click", "buy_click", "product_click", "trip_intent", "unlock", "view_mode",
     "tripday", "spot_time", "book_click", "book_cta", "welcome", "lead", "lead_open",
-    "pdf_open", "pdf_card_tap", "pdf_checkout", "purchase", "pdf_wa", "pdf_wa_pre"]);
+    "pdf_open", "pdf_card_tap", "pdf_checkout", "purchase", "pdf_wa", "pdf_wa_pre",
+    "home_search", "home_spots", "home_type"]);
   const deviceOf = c => !c ? "Unknown"
     : c.os === "iOS" ? ((+c.w || 0) >= 700 || c.k === "tablet" ? "iPad" : "iPhone")
     : c.os === "Android" ? (c.k === "tablet" ? "Android tablet" : "Android phone")
@@ -1411,6 +1415,13 @@ td.num{color:var(--ink)}
           case "plan": v.f.planner = 1; break;
           case "welcome_shown": v.welShown = true; break;
           case "welcome": if (!v.welAct) v.welAct = pr.action || "dismissed"; break;
+          /* THE NEW HOME (12 Dec 2026): "home_view" is sent once per page load when Home draws */
+          case "home_view": v.f.homeSaw = 1; break;
+          case "home_search": v.f.homeSearch = 1; break;                // pressed Search (tick box off)
+          case "home_spots": v.f.homeSpots = 1; break;                  // ticked "I just want to see some spots", then the bar
+          case "home_type": v.f.homeType = 1; break;                    // a "Browse by type" tile
+          case "trip_open": if (t >= HOME_T0) { v.f.tripOpen = 1; if (pr.src === "plan") v.f.homeCard = 1; } break;
+          case "trip_reserve": if (t >= HOME_T0) v.f.tripReserve = 1; break;
         }
       });
     });
@@ -1561,7 +1572,7 @@ td.num{color:var(--ink)}
     /* ---- what people did ---- */
     const did = [
       ["Opened a place", x => x.f.spot, "#00897b"],
-      ["Opened the Plan page", x => x.pages.has("plan")],
+      ["Opened the Plan page (the Home tab since 12 Dec)", x => x.pages.has("plan")],
       ["Reached out (any of the three below)", x => x.f.reach, "#e8710a"],
       ["  Tapped a WhatsApp button", x => x.f.wa, "#e8710a"],
       ["  Tapped WhatsApp top right", x => x.f.waTop, "#e8710a"],
@@ -1585,6 +1596,14 @@ td.num{color:var(--ink)}
     V.forEach(x => { if (x.welAct && sawP.has(x.p.id) && !actP.has(x.p.id)) actP.set(x.p.id, x.welAct); });
     const wn = a => [...actP.values()].filter(x => x === a).length;
     const wel = { saw: sawP.size, plan: wn("plan"), explore: wn("explore"), left: sawP.size - actP.size };
+
+    /* ---- the new Home: of the people who SAW it, who did what (an action counts only for them) ---- */
+    const hmP = new Set(V.filter(x => x.f.homeSaw).map(x => x.p.id));
+    const hn = f => { const s = new Set(); V.forEach(x => { if (hmP.has(x.p.id) && f(x)) s.add(x.p.id); }); return s.size; };
+    const hm = { saw: hmP.size, card: hn(x => x.f.homeCard), search: hn(x => x.f.homeSearch), spots: hn(x => x.f.homeSpots),
+                 type: hn(x => x.f.homeType), open: hn(x => x.f.tripOpen), reserve: hn(x => x.f.tripReserve) };
+    const hmElse = [["Tapped a type tile (Wadis, Beaches and so on)", hm.type], ["Opened a trip, any way (card, Search or recently explored)", hm.open],
+                    ["Pressed Reserve on a trip", hm.reserve]];
 
     /* ---- the video, headline only: the full picture is the Video tab ---- */
     const VM = vslModel(V), vS = VM.P.filter(o => o.st), vH = vS.filter(o => o.heard),
@@ -1699,7 +1718,16 @@ td.num{color:var(--ink)}
             { h: "Typical depth", cls: "num", get: r => r.med == null ? "—" : r.med + "%" }, { h: "To the end", cls: "num", get: r => nf(r.end) },
             { h: "Saw a guide box", cls: "num", get: r => nf(r.guide) }])}`
             : `<div class="empty">No scroll data in this range yet. It counts from 2 Dec 2026.</div>`}</div>
-        <div class="box"><h3>Welcome screen</h3><p class="bs">The first visit to the front page. Counting since 17 Oct.</p>
+        <div class="box"><h3>Home</h3><p class="bs">The new front page. Counting since the evening of 12 Dec 2026, by people who saw it, our phones left out.</p>
+          ${hm.saw ? `<div class="wel">
+            <div><b>${nf(hm.saw)}</b><span>saw Home</span></div>
+            <div><b>${nf(hm.card)}</b><span>tapped a trip card ${pct(hm.card, hm.saw)}</span></div>
+            <div><b>${nf(hm.search)}</b><span>pressed Search ${pct(hm.search, hm.saw)}</span></div>
+            <div><b>${nf(hm.spots)}</b><span>ticked “just want to see some spots” ${pct(hm.spots, hm.saw)}</span></div></div>
+            <h3 style="margin-top:18px">What else they did</h3>
+            ${hmElse.map(([l, n]) => hb(l, n, Math.max(1, ...hmElse.map(z => z[1])), hm.saw, "", "#0d5c63")).join("")}`
+            : `<div class="empty">Nobody saw Home in this range. It counts from the evening of 12 Dec 2026.</div>`}</div>
+        <div class="box"><h3>Welcome screen</h3><p class="bs">The old first-visit screen. Counted from 17 Oct to 12 Dec 2026, when the new Home replaced it.</p>
           ${wel.saw ? `<div class="wel">
             <div><b>${nf(wel.saw)}</b><span>saw it</span></div>
             <div><b>${nf(wel.plan)}</b><span>“I'm planning a trip” ${pct(wel.plan, wel.saw)}</span></div>

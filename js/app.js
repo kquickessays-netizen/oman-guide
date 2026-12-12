@@ -73,7 +73,7 @@ function hmArm(id){const t=(e.trips||[]).find(x=>x.id===id),b=t&&!t.plan?hmBest(
 function hmPromo(){const P=e.meta.promo;if(!P||!P.on)return null;const dd=bkToday();return P.from&&dd<P.from||P.until&&dd>P.until?null:P}
 function hmRow(title,href,cards,cls,all){const sec=n("section","hm-sec");sec.innerHTML=`<div class="tr-strip-h"><h2>${a(title)}</h2>${href?`<a href="${href}">${a(all||"See all")} →</a>`:""}</div>`;const g=n("div","grid hrow"+(cls?" "+cls:""));cards.forEach(x=>g.appendChild(x));sec.appendChild(g);return sec}
 function hmRec(x){const o=x.o,b=n("button","hm-rec");b.type="button";const trip="t"===x.k,img=trip?(tripPhotos(o)[0]||{}).src:o.img,sub=trip?["Trip",o.short].filter(Boolean).join(" · "):[o.type,Q[o.region]].filter(Boolean).join(" · ")||"Itinerary";b.innerHTML=`<span class="hm-rec-i" style="background-image:url('${a(img||"assets/banner.jpg")}')"></span><span class="hm-rec-t"><b>${a(o.name)}</b><small>${a(sub)}</small></span>`;b.onclick=()=>{trip?(hmArm(o.id),openTrip(o.id,"home")):location.hash=Ge(o)};return b}
-function hmTop(){
+function hmTop(){window.__hmSeen||window.Analytics&&(window.__hmSeen=1,Analytics.track("home_view",{}));
   const P=hmPromo(),T=(e.trips||[]).filter(x=>!x.plan&&!x.ask);
   T.some(x=>x.id===HS.trip)||(HS.trip="");
   const sel=()=>T.find(x=>x.id===HS.trip),box=n("section","hm-hero"+(P?" hm-promo":""));
