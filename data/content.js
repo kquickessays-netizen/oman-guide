@@ -767,7 +767,7 @@ window.OMAN_DATA = {
         "Best season": "Oct–Apr",
         "Entry fee": "~OMR 1 pp (incl. boat)",
       },
-      mapUrl: "https://maps.app.goo.gl/K1SojUBsg88Km3fj6",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=22.83896,59.24598",
       insta: "https://www.instagram.com/hussain_explores/reel/DUsh1oYDMQC/", // the 14K reel — confirmed Wadi Shab, THE video
       verify: true,
       gettingThere: [
