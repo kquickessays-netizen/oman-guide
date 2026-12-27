@@ -114,14 +114,15 @@ window.OMAN_DATA = {
        on:false (or a past `until`) = Home shows its normal headline again.
        to = where the button goes: a page ("#/s/<place id>") or a trip ("trip:<trip id>"). */
     promo: {
-      on: false,   /* OFF for now (12 Dec 2026): the offer gets set up later */
-      title: "Bioluminescence is here",
-      line: "The sea at Qantab glows blue on dark, calm nights. Nov to Feb, never guaranteed.",
-      cta: "See how to catch it",
-      to: "#/s/bioluminescence-qantab",
-      img: "assets/experiences/bioluminescence-qantab-2.jpg",
-      pos: "center 100%", size: "150%", posWide: "center 62%",   /* optional: where the photo sits (phone, wide screen) and how big */
-      from: "2026-11-01", until: "2027-02-28"
+      on: true,
+      title: "Snorkel with turtles at the Daymaniyat Islands",
+      line: "Shared boat from Al Seeb port, half day or full day.",
+      priceOf: "daymaniyat",   /* shows that trip's own live price, in the visitor's currency */
+      cta: "See dates and book",
+      to: "trip:daymaniyat",
+      img: "assets/trips/daymaniyat/2.jpg",
+      pos: "0% 0%", posWide: "center 0%",
+      from: "2026-12-27", until: "2027-05-31"
     },
 
     /* >>> FREE LAUNCH MODE <<<
@@ -3083,6 +3084,8 @@ region: "muscat", coords: [23.5336219, 58.681134],
     },
     {
       id: "bioluminescence-qantab", cat: "experiences", free: false, type: "Night glow",
+      /* the boat ad on this page (27 Dec 2026): price in OMR for the whole boat */
+      boatAd: { title: "See it from a boat", line: "The glow is not guaranteed, so message us before you book. We check on the day if it is showing, then help arrange everything, to give you the best chance of seeing it.", omr: 25, cta: "Book with us" },
       name: "Bioluminescence at Qantab",
       tagline: "The night the sea glows blue. Sometimes.",
       blurb: "On the right winter night, the water around Qantab lights up electric blue wherever it's disturbed, every wave, every splash, every kick of your feet. It's plankton, it's real, and it's never guaranteed, which is exactly why it feels like magic when you catch it.",

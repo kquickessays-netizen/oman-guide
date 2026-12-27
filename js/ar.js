@@ -101,6 +101,7 @@
     [/^Activity level: (\w+)$/, function (m) { var l = { Light: "خفيف", Moderate: "متوسط", Demanding: "متعب" }[m[1]]; return l ? "مستوى النشاط: " + l : null; }],
     [/^Licensed operators only\. Hussain confirms your date\. (.+)$/, function (m) { var x = lookup(m[1]); return "شركات مرخّصة بس. حسين يأكد لك التاريخ. " + (x != null ? x : m[1]); }],
     [new RegExp("^" + PR + " per person$"), function (m) { return cur(m[1]) + " للشخص"; }],
+    [new RegExp("^" + PR + " per boat$"), function (m) { return cur(m[1]) + " للقارب"; }],
     [new RegExp("^[+] " + PR + " per added day$"), function (m) { return "+ " + cur(m[1]) + " لكل يوم زيادة"; }],
     [new RegExp("^" + PR + " for day 1, then " + PR + " a day$"), function (m) { return cur(m[1]) + " لأول يوم، وبعدها " + cur(m[2]) + " لكل يوم"; }],
     [new RegExp("^" + PR + " a day$"), function (m) { return cur(m[1]) + " لكل يوم"; }],
