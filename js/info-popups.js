@@ -119,6 +119,20 @@
     var c = e.target.closest && e.target.closest('[data-trip]');
     if (c && !c.closest('.tr-pop')) asked = c.getAttribute('data-trip');
   }, true);
+  /* 27 Dec 2026: booking buttons carry the page's real address so Google can follow them. A plain tap stays in the app. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="/experiences/"]');
+    if (!a || a.closest('.site-foot,.seo-static')) return;
+    var card = a.matches('.tr-card,.tr-chip');                    // these open their card themselves (app.js)
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { if (card) e.stopPropagation(); return; }   // new tab: only that
+    if (card) { e.preventDefault(); return; }
+    var m = /^(?:\/ar)?\/experiences\/([\w-]+)\.html$/.exec(a.getAttribute('href') || '');
+    if (!m || !IDS[m[1]]) return;
+    e.preventDefault();
+    var h = '#/plan?trip=' + m[1];
+    location.hash = h;
+    history.replaceState(null, '', h);
+  }, true);
   function idOf(pop) {
     var x = pop.querySelector('[data-trip],[data-tid]');
     return (x && (x.getAttribute('data-trip') || x.getAttribute('data-tid'))) || asked;

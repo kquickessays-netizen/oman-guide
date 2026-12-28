@@ -1234,7 +1234,11 @@ td.num{color:var(--ink)}
     "share", "insta_click", "aff_click", "buy_click", "product_click", "trip_intent", "unlock", "view_mode",
     "tripday", "spot_time", "book_click", "book_cta", "welcome", "lead", "lead_open",
     "pdf_open", "pdf_card_tap", "pdf_checkout", "purchase", "pdf_wa", "pdf_wa_pre",
-    "home_search", "home_spots", "home_type"]);
+    "home_search", "home_spots", "home_type", "trip_top"]);
+  /* The highlight at the top of a place we sell a trip for (live 27 Dec 2026, US time). TOP_T0 = when it went live. */
+  const TOP_T0 = Date.parse("2026-12-28T02:14:00Z");
+  const TOP_IDS = new Set(["daymaniyat", "wadi-shab", "bimmah-sinkhole", "wahiba-sands", "snake-gorge", "dhow-bandar-rowdha",
+    "jabal-akhdar", "birkat-al-mouz", "nizwa", "wadi-hawer"]);
   const deviceOf = c => !c ? "Unknown"
     : c.os === "iOS" ? ((+c.w || 0) >= 700 || c.k === "tablet" ? "iPad" : "iPhone")
     : c.os === "Android" ? (c.k === "tablet" ? "Android tablet" : "Android phone")
@@ -1376,7 +1380,8 @@ td.num{color:var(--ink)}
         if (sid && !v.sids.includes(sid)) v.sids.push(sid);
         switch (e.event) {
           case "view": { const tb = normTab(pr.tab) || "wadis"; v.pages.add(tb); if (!v.land) v.land = tb; break; }
-          case "spot": if (pr.id) v.places.add(pr.id); v.f.spot = 1; break;
+          case "spot": if (pr.id) v.places.add(pr.id); v.f.spot = 1; if (t >= TOP_T0 && TOP_IDS.has(pr.id)) v.f.topSaw = 1; break;
+          case "trip_top": v.f.topTap = 1; break;                       // the highlight at the top of a place
           case "maps_click": v.f.maps = 1; if (pr.spot) v.maps.add(pr.spot); break;
           case "whatsapp_click": v.f.wa = 1; if (pr.source === "plan") v.f.planWa = 1;
             if (!v.reachT) { v.reachT = t; v.reachVia = pr.source === "plan" ? "WhatsApp on the form" : "WhatsApp button"; v.reachHeard = pr.vsl_heard != null ? +pr.vsl_heard : null; } break;
@@ -1605,6 +1610,15 @@ td.num{color:var(--ink)}
     const hmElse = [["Tapped a type tile (Wadis, Beaches and so on)", hm.type], ["Opened a trip, any way (card, Search or recently explored)", hm.open],
                     ["Pressed Reserve on a trip", hm.reserve]];
 
+    /* ---- the highlight at the top of a place, by source, people who opened one of those places ---- */
+    const topM = new Map();
+    V.filter(x => x.f.topSaw).forEach(x => {
+      const k = x.src.ch; if (!topM.has(k)) topM.set(k, { src: k, saw: new Set(), tap: new Set(), res: new Set(), out: new Set() });
+      const r = topM.get(k), id = x.p.id; r.saw.add(id);
+      if (x.f.topTap) r.tap.add(id); if (x.f.tripReserve) r.res.add(id); if (x.f.reach) r.out.add(id);
+    });
+    const topRows = [...topM.values()].sort((a, b) => b.saw.size - a.saw.size);
+
     /* ---- the video, headline only: the full picture is the Video tab ---- */
     const VM = vslModel(V), vS = VM.P.filter(o => o.st), vH = vS.filter(o => o.heard),
           vL = vH.map(o => o.ss).filter(x => x > 0),
@@ -1727,6 +1741,11 @@ td.num{color:var(--ink)}
             <h3 style="margin-top:18px">What else they did</h3>
             ${hmElse.map(([l, n]) => hb(l, n, Math.max(1, ...hmElse.map(z => z[1])), hm.saw, "", "#0d5c63")).join("")}`
             : `<div class="empty">Nobody saw Home in this range. It counts from the evening of 12 Dec 2026.</div>`}</div>
+        <div class="box"><h3>Trip button at the top of places</h3><p class="bs">People who opened a place we sell a trip for (or Wadi Hawer), and what they did in that visit, by where they came from.</p>
+          ${topRows.length ? dataTable(topRows, [{ h: "Source", get: r => esc(r.src) }, { h: "Opened one", cls: "num", get: r => nf(r.saw.size) },
+            { h: "Tapped the button", cls: "num", get: r => nf(r.tap.size) }, { h: "Pressed Reserve", cls: "num", get: r => nf(r.res.size) },
+            { h: "Reached out", cls: "num", get: r => nf(r.out.size) }])
+            : `<div class="empty">Nobody opened one of those places in this range.</div>`}</div>
         <div class="box"><h3>Welcome screen</h3><p class="bs">The old first-visit screen. Counted from 17 Oct to 12 Dec 2026, when the new Home replaced it.</p>
           ${wel.saw ? `<div class="wel">
             <div><b>${nf(wel.saw)}</b><span>saw it</span></div>

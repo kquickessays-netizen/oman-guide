@@ -70,7 +70,7 @@
     [/^contact us$/, function () { return "كلّمنا"; }],
     [/^and we will make the necessary adjustments\.$/, function () { return "ونصلّحها."; }],
     [new RegExp("^Book this trip, from " + PR + "$"), function (m) { return "احجز هالرحلة، من " + cur(m[1]); }],
-    [/^Book this trip, from Request a quote$/, function () { return "احجز هالرحلة، اطلب سعرها"; }],
+    [/^Book this trip, request a quote$/, function () { return "احجز هالرحلة، اطلب سعرها"; }],
     [/^, (.+) · (\w{3}) (\d{4})$/, function (m) { return MONTH[m[2]] ? "، " + (m[1] === "A traveller" ? "زائر" : m[1]) + " · " + MONTH[m[2]] + " " + m[3] : null; }],
     [/^(.*[^A-Za-z\s,].*), photo (\d+)$/, function (m) { return m[1] + "، صورة " + m[2]; }],
     [new RegExp("^" + PR + "$"), function (m) { return cur(m[1]); }],

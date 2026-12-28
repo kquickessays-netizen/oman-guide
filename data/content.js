@@ -1179,6 +1179,9 @@ region: "dakhiliyah", coords: [23.05246, 57.46948],
     },
     {
       id: "wadi-hawer", cat: "wadis", free: true, type: "Wadi",
+      /* the highlight at the top of this place (27 Dec 2026): no fixed trip or price, so it goes to WhatsApp */
+      guideAd: { title: "We offer guides", line: "To check rates and availability, contact us on WhatsApp.", cta: "WhatsApp us",
+                 wa: "Hi, I'd like a guide for Wadi Hawer. What are the rates and availability?\nDate:\nHow many people:\n\n(from exploresoman.com)" },
       name: "Wadi Hawer",
       tagline: "For people who want an adventure, not a viewpoint.",
       blurb: "A full day: 4+ hours of scrambling and boulder-hopping, wet most of it, 2WD to the start. Remote and technical enough that you go with a guide.",
