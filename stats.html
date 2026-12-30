@@ -2599,9 +2599,11 @@ td.num{color:var(--ink)}
         <h2 class="sec">Trip reviews — ${nf(tripRevs.length)}</h2>
         <div class="note" style="border-left-color:var(--s2)">
           Send a trip's link on WhatsApp to people who went. Their review lands here with
-          the date and time, <b>hidden</b>: nothing shows on the site. Counts follow the
-          date range above. <b>Publish</b> in the list below only marks a review as OK
-          to show; showing trip reviews on the trip cards is not built yet.
+          the date and time, <b>hidden</b> until you press Publish. Counts follow the
+          date range above. <b>Publish</b> in the list below puts a review on its trip
+          card within seconds, under "Reviews from travellers" (the card never shows how
+          many reviews there are, or an average; reviews with stars but no words come
+          last). <b>Hide from site</b> takes it off again.
         </div>
         <div class="panel">${tripTable}</div>
         <h2 class="sec">Reviews — ${nf(c.reviews.length)}</h2>
