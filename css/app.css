@@ -4466,6 +4466,16 @@ body{background:var(--sand);background-image:none}
 /* the promo photo, with a veil over it so white text always reads */
 .hm-hero > .hm-bg{position:absolute;inset:0 0 44px 0;background:var(--bg-pos,center)/var(--bg-size,cover) no-repeat}
 .hm-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,32,36,.28),rgba(4,32,36,.6))}
+/* a promo photo made for this band (31 Dec 2026): the subject on the right, the words on the left, and a
+   picture of its own for phones. The veil only covers the side with the words. /ar/ turns it round (ar.css). */
+.hm-hero > .hm-bg-side{background-image:var(--bg-img)}
+.hm-bg-side::after{background:linear-gradient(180deg,rgba(4,32,36,.42),rgba(4,32,36,.4) var(--veil,24%),rgba(4,32,36,0) calc(var(--veil,24%) + 13%)),linear-gradient(105deg,rgba(4,32,36,.5),rgba(4,32,36,.38) 46%,rgba(4,32,36,0) 76%)}
+@media (min-width:620px){
+  .hm-hero > .hm-bg-side{background-image:var(--bg-img-wide);background-position:var(--bg-pos-wide,100% 50%)}
+  .hm-bg-side::after{background:linear-gradient(90deg,rgba(4,32,36,.6),rgba(4,32,36,.42) 55%,rgba(4,32,36,0) 82%)}
+}
+/* narrower than a laptop the headline goes on two lines instead of running over the photo's subject */
+@media (min-width:620px) and (max-width:1239px){ .hm-bg-side ~ .hm-h{max-width:min(55%,500px)} }
 .hm-h{margin:0;font-size:var(--fs-page);line-height:1.08;letter-spacing:-.03em;font-weight:800;color:#fff;text-wrap:balance}
 .hm-h-solo{margin-bottom:16px}   /* the headline with no line under it (no offer running) */
 .hm-sub{display:flex;align-items:center;gap:8px;margin:8px 0 14px;font-size:var(--fs-small);line-height:1.35;color:rgba(255,255,255,.92)}

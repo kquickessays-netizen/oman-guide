@@ -120,8 +120,9 @@ window.OMAN_DATA = {
       priceOf: "daymaniyat",   /* shows that trip's own live price, in the visitor's currency */
       cta: "See dates and book",
       to: "trip:daymaniyat",
-      img: "assets/trips/daymaniyat/2.jpg",
-      pos: "0% 0%", posWide: "center 0%",
+      img: "/assets/trips/daymaniyat/hero.jpg",           /* phones */
+      imgWide: "/assets/trips/daymaniyat/hero-wide.jpg",  /* tablets and laptops; leave it out to use one photo everywhere */
+      pos: "100% 0%", posWide: "100% 50%",
       from: "2026-12-27", until: "2027-05-31"
     },
 

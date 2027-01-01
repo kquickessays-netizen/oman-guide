@@ -29,3 +29,7 @@ body { line-height: 1.6; }
 .brand-text strong { white-space: nowrap; }
 @media (max-width: 400px) { #brandSub { display: none; } .lang-pill { font-size: var(--fs-label); }
   .topbar-actions { gap: 5px !important; } .topbar-actions .pill { padding-left: 8px !important; padding-right: 8px !important; } }
+
+/* the promo photo with its subject on one side: turned round, so the Arabic words get the quiet side */
+.hm-hero > .hm-bg-side { transform: scaleX(-1); }
+@media (max-width: 380px) { .hm-hero > .hm-bg-side { background-position: 100% 100%; --veil: 18%; } }   /* there the Arabic headline is one line, so everything sits higher */
