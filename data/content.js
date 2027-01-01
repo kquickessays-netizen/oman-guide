@@ -6015,7 +6015,7 @@ region: "muscat", coords: [23.5996602, 58.2488221],
      /experiences/fahal.html pages now send people to the trips list. */
   /* cancelH = hours before the trip that cancelling is free (default 48). */
   trips: [
-    { id: "daymaniyat", badge: "Most requested", name: "Daymaniyat Islands", tag: "Snorkel with turtles on Oman's best reef",
+    { id: "daymaniyat", badge: "Most Requested", name: "Daymaniyat Islands", tag: "Snorkel with turtles on Oman's best reef",
       region: "Leaves from Al Seeb port", short: "5 hours", dur: "Half day or full day",
       months: "Best Oct to May", photos: ["assets/trips/daymaniyat/cover.jpg", "assets/trips/daymaniyat/2.jpg", "assets/trips/daymaniyat/3.jpg", "assets/trips/daymaniyat/4.jpg", "assets/trips/daymaniyat/5.jpg", "assets/trips/daymaniyat/6.jpg"],
       opts: [{"id": "shared", "name": "Shared boat, half day", "desc": "From Al Seeb port, morning or afternoon", "adult": 29.4, "child": 15, "slotLabel": "Start time", "slots": ["Morning, 8:30 am to 1:30 pm", "Afternoon, 1:30 pm to 6:00 pm"], "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots", "Taxes included"], "day": ["Morning trip: 8:30 am to 1:30 pm", "Afternoon trip: 1:30 pm to 6:00 pm", "Two snorkel stops, back at Al Seeb port"]}, {"id": "full", "name": "Shared boat, full day", "desc": "8:30 am to 6:00 pm. From Al Seeb port", "adult": 50, "child": 23, "inc": ["Snorkeling gear and kit", "Sandwiches and snacks", "Drinks and water", "Island permits", "Drop off at two snorkel spots", "Taxes included"], "day": ["08:30 Boat leaves Al Seeb port", "Snorkel stops through the day", "18:00 Back at the port"]}],
@@ -6052,7 +6052,7 @@ region: "muscat", coords: [23.5996602, 58.2488221],
       addons: [{ id: "hotel", name: "Pickup from a hotel outside Muscat city", omr: 7.7, opts: ["group"] }, { id: "case", name: "Waterproof phone case", omr: 3.8 }, { id: "shoes", name: "Swim shoes for coral and rocks", omr: 5.8 }],
       bring: ["Swimwear and a change of clothes", "Shoes that can get wet", "A dry bag for your phone"],
       meet: "Free pickup from your hotel in Muscat city, between 7:15 and 8:00 am. The exact time comes on WhatsApp, so keep your number active. Staying outside Muscat city? Pickup from your hotel there is an extra: add it in the extras. Any special requests, tell us before the day." },
-    { id: "plan", plan: true, name: "Your trip, done for you", tag: "Hussain plans every day and coordinates your bookings. You pay the guides and hotels directly.",
+    { id: "plan", plan: true, badge: "Family Favourite", name: "Your trip, done for you", tag: "Hussain plans every day and coordinates your bookings. You pay the guides and hotels directly.",
       region: "Online, with Hussain", short: "On WhatsApp", dur: "$10 a day",
       photos: ["assets/trips/plan/7.jpg", "assets/trips/plan/5.jpg", "assets/trips/plan/4.jpg", "assets/trips/plan/6.jpg", "assets/trips/plan/2.jpg", "assets/trips/plan/3.jpg", "assets/trips/plan/hussain.jpg"],
       inc: ["A day-by-day plan around your dates", "Routes, drive times, where to stay and what it costs", "The licensed guides Hussain trusts, booked for you", "Hussain coordinates everything for you", "Hussain on WhatsApp during your whole trip", "Two rounds of changes", "Ready within 3 days, on WhatsApp, no call needed"] },
