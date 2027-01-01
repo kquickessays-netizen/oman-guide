@@ -277,7 +277,6 @@ window.OMAN_AR = {
         "الطرق، ووقت المشاوير، ووين تبات، وكم يكلف",
         "المرشدين المرخّصين اللي حسين يثق فيهم، محجوزين لك",
         "حسين ينسق لك كل شي",
-        "تدفع للمرشدين والفنادق والشركات السياحية مباشرة، مو لنا",
         "حسين معك على واتساب طول رحلتك",
         "مرتين تعديل",
         "جاهزة خلال 3 أيام، على واتساب، بدون مكالمة"
@@ -4403,7 +4402,7 @@ window.OMAN_AR = {
     "Add": "ضيف",
     "Private car": "سيارة خاصة",
     "Plan my trip": "خطط لي رحلتي",
-    "Every day planned around your dates. Hussain coordinates everything for you.": "كل يوم مخطط على حسب تواريخك. وحسين ينسق لك كل شي.",
+    "Every day planned around your dates. Hussain coordinates everything for you. You pay the guides, hotels and operators directly.": "كل يوم مخطط على حسب تواريخك. وحسين ينسق لك كل شي. وأنت تدفع للمرشدين والفنادق والشركات السياحية مباشرة.",
     "Hussain builds your whole trip, day by day": "حسين يبني رحلتك كلها، يوم بيوم",
     "Fix my trip": "صلّح رحلتي",
     "Already have a trip? Paste it and Hussain fixes it": "عندك خطة؟ الصقها وحسين يصلحها",
