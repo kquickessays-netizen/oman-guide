@@ -3875,6 +3875,7 @@ html.on-vsl #stickyCta{display:none!important}
 .tr-body{display:flex;flex-direction:column;gap:3px;padding:9px 10px 11px;flex:1}
 .tr-name{font-size:var(--fs-small);font-weight:800;line-height:1.2}
 .tr-tag{font-size:var(--fs-label);line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tr-line{font-size:var(--fs-label);line-height:1.35;color:var(--ink)}
 .tr-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px}
 .tr-price{font-size:var(--fs-small);font-weight:800;color:var(--water);white-space:nowrap}
 .tr-dur{font-size:var(--fs-label);color:var(--muted);white-space:nowrap}
@@ -4018,7 +4019,7 @@ textarea.tr-in{resize:vertical;min-height:62px}
 /* compact Book a trip strip inside Explore (after the 6th top spot) */
 .tr-mini{margin:14px 0 18px}
 .tr-mini .tr-row{grid-auto-columns:40%;gap:8px}
-.tr-mini .tr-tag,.tr-mini .tr-fc,.tr-mini .tr-dur,.tr-mini .tr-draft{display:none}
+.tr-mini .tr-tag,.tr-mini .tr-line,.tr-mini .tr-fc,.tr-mini .tr-dur,.tr-mini .tr-draft{display:none}
 .tr-mini .tr-img{aspect-ratio:16/10}
 .tr-mini .tr-body{padding:7px 8px 9px;gap:2px}
 .tr-mini .tr-name{font-size:var(--fs-small);line-height:1.2}
