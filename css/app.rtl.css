@@ -4636,6 +4636,8 @@ a.tr-card,a.tr-chip[data-trip]{letter-spacing:normal}
 .tr-revst i{font-style:normal;color:var(--line)}
 .tr-rev blockquote{margin:0;white-space:pre-line;font-size:var(--fs-small);line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .tr-rev.open blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.tr-rev.cut:not(.open) blockquote{-webkit-line-clamp:2}
+.tr-revrow.grown{align-items:flex-start}
 .tr-revmore{align-self:flex-start;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-label);font-weight:700;color:var(--water);cursor:pointer}
 .tr-revph{display:flex;gap:6px;margin-top:2px}
 .tr-revph button{flex:1 1 0;min-width:0;height:84px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--line);cursor:pointer}
